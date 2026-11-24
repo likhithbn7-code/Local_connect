@@ -1,0 +1,339 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Local Connect — Choose Your Role</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'amber-warm': '#B47B38',
+        'amber-soft': '#FFEEE0',
+        'forest-deep': '#1A3C34',
+        'success': '#1E6B4B',
+        'on-success': '#FFFFFF',
+        'warning': '#855312',
+        'on-warning': '#FFFFFF',
+        'light-primary': '#01261F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1A3C34',
+        'light-on-primary-container': '#D3F9ED',
+        'light-secondary': '#855312',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFDCBB',
+        'light-on-secondary-container': '#482900',
+        'light-tertiary': '#361812',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#4F2D26',
+        'light-on-tertiary-container': '#FFDAD3',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FBF9F5',
+        'light-on-background': '#1B1C1A',
+        'light-surface': '#FBF9F5',
+        'light-surface-dim': '#DBDAD6',
+        'light-surface-bright': '#FBF9F5',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F3EF',
+        'light-surface-container': '#EFEEEA',
+        'light-surface-container-high': '#EAE8E4',
+        'light-surface-container-highest': '#E4E2DE',
+        'light-on-surface': '#1B1C1A',
+        'light-surface-variant': '#DDE4E0',
+        'light-on-surface-variant': '#414846',
+        'light-outline': '#717976',
+        'light-outline-variant': '#C1C8C4',
+        'light-inverse-surface': '#30312E',
+        'light-inverse-on-surface': '#F2F0ED',
+        'light-inverse-primary': '#AACEC3',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#AACEC3',
+        'dark-on-primary': '#14362E',
+        'dark-primary-container': '#1A3C34',
+        'dark-on-primary-container': '#D3F9ED',
+        'dark-secondary': '#FCB970',
+        'dark-on-secondary': '#482900',
+        'dark-secondary-container': '#714300',
+        'dark-on-secondary-container': '#FFDCBB',
+        'dark-tertiary': '#EFBAB0',
+        'dark-on-tertiary': '#482821',
+        'dark-tertiary-container': '#4F2D26',
+        'dark-on-tertiary-container': '#FFDAD3',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131412',
+        'dark-on-background': '#E4E2DE',
+        'dark-surface': '#131412',
+        'dark-surface-dim': '#131412',
+        'dark-surface-bright': '#393937',
+        'dark-surface-container-lowest': '#0E0E0C',
+        'dark-surface-container-low': '#1B1C1A',
+        'dark-surface-container': '#1F201E',
+        'dark-surface-container-high': '#2A2A28',
+        'dark-surface-container-highest': '#343532',
+        'dark-on-surface': '#E4E2DE',
+        'dark-surface-variant': '#414846',
+        'dark-on-surface-variant': '#C1C8C4',
+        'dark-outline': '#8B928F',
+        'dark-outline-variant': '#414846',
+        'dark-inverse-surface': '#E4E2DE',
+        'dark-inverse-on-surface': '#30312E',
+        'dark-inverse-primary': '#43655C',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '56px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Alata"', 'sans-serif'],
+        'headline': ['"Alata"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.15px', fontWeight: '400' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+
+    @keyframes lcRoleEnter {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .lc-role-enter {
+      animation: lcRoleEnter 420ms cubic-bezier(0.2, 0, 0, 1) both;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .lc-role-enter {
+        animation: none;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col justify-between px-gutter-md py-gutter-lg sm:px-gutter-xl lg:px-section lg:py-gutter-xl max-w-6xl mx-auto" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Top Navigation Bar -->
+    <header class="flex items-center justify-between gap-gutter-md">
+      <a href="welcome.html" class="flex items-center gap-gutter-sm focus:outline-none focus:ring-2 focus:ring-light-primary rounded-md">
+        <span class="flex h-10 w-10 items-center justify-center rounded-md bg-light-primary text-light-on-primary shadow-sm">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">handshake</span>
+        </span>
+        <div>
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface block leading-none">Local Connect</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Local Services, Connected.</span>
+        </div>
+      </a>
+
+      <a href="welcome.html" class="inline-flex items-center gap-1.5 rounded-full border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-2 font-label text-label-md text-light-on-surface-variant hover:border-light-primary hover:text-light-primary transition-colors duration-state-change focus:outline-none focus:ring-2 focus:ring-light-primary">
+        <span class="material-symbols-outlined text-title-sm" aria-hidden="true">arrow_back</span>
+        <span data-design-text-token="label-md">Back</span>
+      </a>
+    </header>
+
+    <!-- Main Role Selection Content -->
+    <main class="lc-role-enter py-gutter-xl flex flex-col items-center gap-gutter-xl">
+      <div class="text-center flex flex-col items-center gap-gutter-sm max-w-xl">
+        <span class="rounded-full bg-amber-soft px-3 py-1 font-label text-label-md text-light-secondary">
+          <span data-design-text-token="label-md">Choose Your Role</span>
+        </span>
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface text-balance">
+          Welcome to Local Connect
+        </h1>
+        <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty">
+          How would you like to continue?
+        </p>
+      </div>
+
+      <!-- Two Equally Prominent, Clearly Separated Role Cards -->
+      <div class="w-full grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+        <!-- Option 1: Consumer -->
+        <a href="consumer-login.html" data-role-card="consumer" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group h-full rounded-xl border border-light-outline-variant bg-light-surface-container-lowest p-gutter-xl shadow-sm hover:border-light-primary hover:shadow-md transition-[transform,box-shadow,border-color] duration-state-change hover:-translate-y-0.5 flex flex-col justify-between gap-gutter-lg focus:outline-none focus:ring-2 focus:ring-light-primary">
+          <div class="flex flex-col gap-gutter-lg">
+            <div class="flex items-start justify-between gap-gutter-md">
+              <div class="flex h-14 w-14 items-center justify-center rounded-lg bg-light-primary text-light-on-primary shadow-sm">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">home_repair_service</span>
+              </div>
+              <span class="rounded-full bg-light-surface-container-low px-3 py-1 font-label text-label-sm text-light-on-surface-variant">
+                <span data-design-text-token="label-sm">HOMEOWNERS &amp; RESIDENTS</span>
+              </span>
+            </div>
+
+            <div class="flex flex-col gap-gutter-sm">
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">
+                Consumer
+              </h2>
+              <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty">
+                Find trusted professionals for your everyday needs.
+              </p>
+            </div>
+
+            <ul class="flex flex-col gap-gutter-sm pt-gutter-xs border-t border-light-outline-variant">
+              <li class="flex items-center gap-gutter-sm text-light-on-surface">
+                <span class="material-symbols-outlined text-title-md text-light-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md">Browse verified electricians, plumbers &amp; more</span>
+              </li>
+              <li class="flex items-center gap-gutter-sm text-light-on-surface">
+                <span class="material-symbols-outlined text-title-md text-light-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md">Compare ratings, experience &amp; upfront rates</span>
+              </li>
+              <li class="flex items-center gap-gutter-sm text-light-on-surface">
+                <span class="material-symbols-outlined text-title-md text-light-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md">Book doorstep visits in minutes</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="pt-gutter-md border-t border-light-outline-variant flex items-center justify-between">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary">Continue as Consumer</span>
+            <span class="flex h-9 w-9 items-center justify-center rounded-full bg-light-surface-container-low text-light-primary group-hover:bg-light-primary group-hover:text-light-on-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </span>
+          </div>
+        </a>
+
+        <!-- Option 2: Service Provider -->
+        <a href="provider-login.html" data-role-card="provider" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group h-full rounded-xl border border-light-outline-variant bg-light-surface-container-lowest p-gutter-xl shadow-sm hover:border-light-primary hover:shadow-md transition-[transform,box-shadow,border-color] duration-state-change hover:-translate-y-0.5 flex flex-col justify-between gap-gutter-lg focus:outline-none focus:ring-2 focus:ring-light-primary">
+          <div class="flex flex-col gap-gutter-lg">
+            <div class="flex items-start justify-between gap-gutter-md">
+              <div class="flex h-14 w-14 items-center justify-center rounded-lg bg-amber-soft text-light-secondary border border-light-secondary-container">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">engineering</span>
+              </div>
+              <span class="rounded-full bg-amber-soft px-3 py-1 font-label text-label-sm text-light-secondary">
+                <span data-design-text-token="label-sm">SKILLED TRADESPEOPLE</span>
+              </span>
+            </div>
+
+            <div class="flex flex-col gap-gutter-sm">
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">
+                Service Provider
+              </h2>
+              <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty">
+                Grow your business and connect with local customers.
+              </p>
+            </div>
+
+            <ul class="flex flex-col gap-gutter-sm pt-gutter-xs border-t border-light-outline-variant">
+              <li class="flex items-center gap-gutter-sm text-light-on-surface">
+                <span class="material-symbols-outlined text-title-md text-light-secondary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md">Receive direct service requests nearby</span>
+              </li>
+              <li class="flex items-center gap-gutter-sm text-light-on-surface">
+                <span class="material-symbols-outlined text-title-md text-light-secondary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md">Manage bookings, availability &amp; payouts</span>
+              </li>
+              <li class="flex items-center gap-gutter-sm text-light-on-surface">
+                <span class="material-symbols-outlined text-title-md text-light-secondary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md">Build verified neighborhood reputation</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="pt-gutter-md border-t border-light-outline-variant flex items-center justify-between">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary">Continue as Service Provider</span>
+            <span class="flex h-9 w-9 items-center justify-center rounded-full bg-light-surface-container-low text-light-primary group-hover:bg-light-primary group-hover:text-light-on-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </span>
+          </div>
+        </a>
+      </div>
+
+      <!-- Subtle Secondary Marketplace Link -->
+      <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-center">
+        Just looking around?
+        <a href="index.html" class="font-label text-label-lg text-light-primary hover:underline ml-1 focus:outline-none focus:ring-2 focus:ring-light-primary rounded-sm">
+          Explore Local Connect Landing Page →
+        </a>
+      </p>
+    </main>
+
+    <!-- Bottom Step Footer -->
+    <footer class="flex flex-wrap items-center justify-between gap-gutter-md border-t border-light-outline-variant pt-gutter-md">
+      <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+        Local Connect · Local Services, Connected.
+      </p>
+      <div class="flex items-center gap-gutter-sm">
+        <span class="h-1.5 w-3 rounded-full bg-light-outline-variant" aria-hidden="true"></span>
+        <span class="h-1.5 w-8 rounded-full bg-light-primary" aria-hidden="true"></span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant ml-1">Step 2 of 2</span>
+      </div>
+    </footer>
+  </div>
+
+
+  <script src="js/script.js" defer></script>
+</body></html>

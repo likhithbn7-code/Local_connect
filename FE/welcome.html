@@ -1,0 +1,345 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Local Connect — Local Services, Connected</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'amber-warm': '#B47B38',
+        'amber-soft': '#FFEEE0',
+        'forest-deep': '#1A3C34',
+        'success': '#1E6B4B',
+        'on-success': '#FFFFFF',
+        'warning': '#855312',
+        'on-warning': '#FFFFFF',
+        'light-primary': '#01261F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1A3C34',
+        'light-on-primary-container': '#D3F9ED',
+        'light-secondary': '#855312',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFDCBB',
+        'light-on-secondary-container': '#482900',
+        'light-tertiary': '#361812',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#4F2D26',
+        'light-on-tertiary-container': '#FFDAD3',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FBF9F5',
+        'light-on-background': '#1B1C1A',
+        'light-surface': '#FBF9F5',
+        'light-surface-dim': '#DBDAD6',
+        'light-surface-bright': '#FBF9F5',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F3EF',
+        'light-surface-container': '#EFEEEA',
+        'light-surface-container-high': '#EAE8E4',
+        'light-surface-container-highest': '#E4E2DE',
+        'light-on-surface': '#1B1C1A',
+        'light-surface-variant': '#DDE4E0',
+        'light-on-surface-variant': '#414846',
+        'light-outline': '#717976',
+        'light-outline-variant': '#C1C8C4',
+        'light-inverse-surface': '#30312E',
+        'light-inverse-on-surface': '#F2F0ED',
+        'light-inverse-primary': '#AACEC3',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#AACEC3',
+        'dark-on-primary': '#14362E',
+        'dark-primary-container': '#1A3C34',
+        'dark-on-primary-container': '#D3F9ED',
+        'dark-secondary': '#FCB970',
+        'dark-on-secondary': '#482900',
+        'dark-secondary-container': '#714300',
+        'dark-on-secondary-container': '#FFDCBB',
+        'dark-tertiary': '#EFBAB0',
+        'dark-on-tertiary': '#482821',
+        'dark-tertiary-container': '#4F2D26',
+        'dark-on-tertiary-container': '#FFDAD3',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131412',
+        'dark-on-background': '#E4E2DE',
+        'dark-surface': '#131412',
+        'dark-surface-dim': '#131412',
+        'dark-surface-bright': '#393937',
+        'dark-surface-container-lowest': '#0E0E0C',
+        'dark-surface-container-low': '#1B1C1A',
+        'dark-surface-container': '#1F201E',
+        'dark-surface-container-high': '#2A2A28',
+        'dark-surface-container-highest': '#343532',
+        'dark-on-surface': '#E4E2DE',
+        'dark-surface-variant': '#414846',
+        'dark-on-surface-variant': '#C1C8C4',
+        'dark-outline': '#8B928F',
+        'dark-outline-variant': '#414846',
+        'dark-inverse-surface': '#E4E2DE',
+        'dark-inverse-on-surface': '#30312E',
+        'dark-inverse-primary': '#43655C',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '56px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Alata"', 'sans-serif'],
+        'headline': ['"Alata"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.15px', fontWeight: '400' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+
+    @keyframes lcSurfaceEnter {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes lcVisualEnter {
+      from {
+        opacity: 0;
+        transform: scale(0.98) translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    .lc-enter-1 {
+      animation: lcSurfaceEnter 480ms cubic-bezier(0.2, 0, 0, 1) both;
+    }
+
+    .lc-enter-2 {
+      animation: lcSurfaceEnter 560ms cubic-bezier(0.2, 0, 0, 1) 100ms both;
+    }
+
+    .lc-enter-3 {
+      animation: lcVisualEnter 640ms cubic-bezier(0.2, 0, 0, 1) 180ms both;
+    }
+
+    .lc-page-exit {
+      opacity: 0;
+      transform: translateY(-6px);
+      transition: opacity 220ms cubic-bezier(0.2, 0, 0, 1), transform 220ms cubic-bezier(0.2, 0, 0, 1);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .lc-enter-1,
+      .lc-enter-2,
+      .lc-enter-3 {
+        animation: none;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div id="splashRoot" class="min-h-[1024px] flex flex-col justify-between px-gutter-md py-gutter-lg sm:px-gutter-xl lg:px-section lg:py-gutter-xl max-w-7xl mx-auto" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Top Subtle Brand Strip -->
+    <header class="lc-enter-1 flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="flex h-10 w-10 items-center justify-center rounded-md bg-light-primary text-light-on-primary shadow-sm">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">handshake</span>
+        </span>
+        <div>
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface block leading-none">Local Connect</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Local Services, Connected.</span>
+        </div>
+      </div>
+
+      <a href="role-selection.html" class="rounded-full border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-2 font-label text-label-md text-light-on-surface-variant hover:border-light-primary hover:text-light-primary transition-colors duration-state-change focus:outline-none focus:ring-2 focus:ring-light-primary">
+        <span data-design-text-token="label-md">Skip intro</span>
+      </a>
+    </header>
+
+    <!-- Main Centered Splash Composition -->
+    <main class="py-gutter-xl lg:py-section grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+      <!-- Brand Identity & Welcome Copy -->
+      <section class="lg:col-span-6 flex flex-col items-start gap-gutter-lg">
+        <div class="lc-enter-1 inline-flex items-center gap-gutter-sm rounded-full bg-amber-soft px-3 py-1.5">
+          <span class="material-symbols-outlined text-title-sm text-light-secondary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified_user</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-secondary">Trusted Neighborhood Network</span>
+        </div>
+
+        <div class="lc-enter-2 flex flex-col gap-gutter-md">
+          <div class="flex items-center gap-gutter-md">
+            <span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-lg bg-light-primary text-light-on-primary shadow-sm">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">handshake</span>
+            </span>
+            <div>
+              <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg text-light-on-surface text-balance">
+                Local Connect
+              </h1>
+              <p data-design-text-token="title-lg" class="font-title text-title-lg text-light-secondary">
+                Local Services, Connected.
+              </p>
+            </div>
+          </div>
+
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty">
+            Connecting communities with trusted local services.
+          </p>
+        </div>
+
+        <!-- Smooth Transition CTA -->
+        <div class="lc-enter-2 flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+          <a id="continueBtn" href="role-selection.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex h-11 items-center justify-center gap-gutter-sm rounded-md bg-light-primary px-gutter-lg font-label text-label-lg text-light-on-primary shadow-sm hover:bg-light-primary-container transition-colors duration-state-change focus:outline-none focus:ring-2 focus:ring-light-primary">
+            <span data-design-text-token="label-lg">Get Started</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+          </a>
+
+          <a href="index.html" class="inline-flex h-11 items-center justify-center gap-gutter-sm rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-gutter-lg font-label text-label-lg text-light-on-surface hover:border-light-primary hover:bg-light-surface-container-low transition-colors duration-state-change focus:outline-none focus:ring-2 focus:ring-light-primary">
+            <span data-design-text-token="label-lg">Browse Marketplace</span>
+          </a>
+        </div>
+
+        <!-- Subtle Craft Categories Strip -->
+        <div class="lc-enter-2 flex flex-wrap items-center gap-gutter-md pt-gutter-sm border-t border-light-outline-variant w-full max-w-lg">
+          <div class="flex items-center gap-1.5 text-light-on-surface-variant">
+            <span class="material-symbols-outlined text-title-sm text-light-primary" aria-hidden="true">bolt</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm">Electricians</span>
+          </div>
+          <div class="flex items-center gap-1.5 text-light-on-surface-variant">
+            <span class="material-symbols-outlined text-title-sm text-light-primary" aria-hidden="true">plumbing</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm">Plumbers</span>
+          </div>
+          <div class="flex items-center gap-1.5 text-light-on-surface-variant">
+            <span class="material-symbols-outlined text-title-sm text-light-primary" aria-hidden="true">carpenter</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm">Carpenters</span>
+          </div>
+          <div class="flex items-center gap-1.5 text-light-on-surface-variant">
+            <span class="material-symbols-outlined text-title-sm text-light-primary" aria-hidden="true">cleaning_services</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm">Cleaners</span>
+          </div>
+          <div class="flex items-center gap-1.5 text-light-on-surface-variant">
+            <span class="material-symbols-outlined text-title-sm text-light-primary" aria-hidden="true">build</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm">Mechanics</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Community & Local Professionals Visual -->
+      <section class="lc-enter-3 lg:col-span-6">
+        <div class="rounded-xl border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md shadow-sm flex flex-col gap-gutter-md">
+          <div class="overflow-hidden rounded-lg">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrD2zwq30gnVL3T3wXOgr1mkJH4Muj9P1ORHiI0Go5co-xLrR68uMyp_VGUnKqGte5N3lsyd7CAnlv2vP11IpyFqwLB6di9qqXU02j9akBH1rvOdYs2k8o8z0eSMPXa_oXxL-55MiCZOBDBTvRqG5O5aLGQYI6B4kvM0mTJwkolMiOANepe3VPaQzi5jWvgwbdSQ5fxUkz72diJi7B9lKfqTge60Aj5R8SbIZ8vS84O5cdOR1jc3giCR4bFNZYM" alt="Homeowner greeting a trusted local service professional on a sunlit neighborhood porch" class="w-full aspect-[16/10] object-cover">
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md pt-gutter-xs">
+            <div class="rounded-lg bg-light-surface-container-low p-gutter-md flex items-center gap-gutter-sm">
+              <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-light-primary text-light-on-primary">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">person_check</span>
+              </span>
+              <div>
+                <p data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">ID-Verified Pros</p>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Background-checked trades</p>
+              </div>
+            </div>
+
+            <div class="rounded-lg bg-light-surface-container-low p-gutter-md flex items-center gap-gutter-sm">
+              <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-amber-soft text-light-secondary">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">location_on</span>
+              </span>
+              <div>
+                <p data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Right Around You</p>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Same-day neighborhood help</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Progress / Transition Footer -->
+    <footer class="lc-enter-2 flex flex-wrap items-center justify-between gap-gutter-md border-t border-light-outline-variant pt-gutter-md">
+      <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+        Bengaluru · Mumbai · Delhi · Pune
+      </p>
+      <div class="flex items-center gap-gutter-sm">
+        <span class="h-1.5 w-8 rounded-full bg-light-primary" aria-hidden="true"></span>
+        <span class="h-1.5 w-3 rounded-full bg-light-outline-variant" aria-hidden="true"></span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant ml-1">Step 1 of 2</span>
+      </div>
+    </footer>
+  </div>
+  <script src="js/script.js" defer></script>
+</body></html>

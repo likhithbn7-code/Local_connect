@@ -1,0 +1,237 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Local Connect — Customer Sign In &amp; Registration</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'amber-warm': '#B47B38',
+        'amber-soft': '#FFEEE0',
+        'forest-deep': '#1A3C34',
+        'success': '#1E6B4B',
+        'on-success': '#FFFFFF',
+        'warning': '#855312',
+        'on-warning': '#FFFFFF',
+        'light-primary': '#01261F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1A3C34',
+        'light-on-primary-container': '#D3F9ED',
+        'light-secondary': '#855312',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFDCBB',
+        'light-on-secondary-container': '#482900',
+        'light-tertiary': '#361812',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#4F2D26',
+        'light-on-tertiary-container': '#FFDAD3',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FBF9F5',
+        'light-on-background': '#1B1C1A',
+        'light-surface': '#FBF9F5',
+        'light-surface-dim': '#DBDAD6',
+        'light-surface-bright': '#FBF9F5',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F3EF',
+        'light-surface-container': '#EFEEEA',
+        'light-surface-container-high': '#EAE8E4',
+        'light-surface-container-highest': '#E4E2DE',
+        'light-on-surface': '#1B1C1A',
+        'light-surface-variant': '#DDE4E0',
+        'light-on-surface-variant': '#414846',
+        'light-outline': '#717976',
+        'light-outline-variant': '#C1C8C4',
+        'light-inverse-surface': '#30312E',
+        'light-inverse-on-surface': '#F2F0ED',
+        'light-inverse-primary': '#AACEC3',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#AACEC3',
+        'dark-on-primary': '#14362E',
+        'dark-primary-container': '#1A3C34',
+        'dark-on-primary-container': '#D3F9ED',
+        'dark-secondary': '#FCB970',
+        'dark-on-secondary': '#482900',
+        'dark-secondary-container': '#714300',
+        'dark-on-secondary-container': '#FFDCBB',
+        'dark-tertiary': '#EFBAB0',
+        'dark-on-tertiary': '#482821',
+        'dark-tertiary-container': '#4F2D26',
+        'dark-on-tertiary-container': '#FFDAD3',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131412',
+        'dark-on-background': '#E4E2DE',
+        'dark-surface': '#131412',
+        'dark-surface-dim': '#131412',
+        'dark-surface-bright': '#393937',
+        'dark-surface-container-lowest': '#0E0E0C',
+        'dark-surface-container-low': '#1B1C1A',
+        'dark-surface-container': '#1F201E',
+        'dark-surface-container-high': '#2A2A28',
+        'dark-surface-container-highest': '#343532',
+        'dark-on-surface': '#E4E2DE',
+        'dark-surface-variant': '#414846',
+        'dark-on-surface-variant': '#C1C8C4',
+        'dark-outline': '#8B928F',
+        'dark-outline-variant': '#414846',
+        'dark-inverse-surface': '#E4E2DE',
+        'dark-inverse-on-surface': '#30312E',
+        'dark-inverse-primary': '#43655C',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '56px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Alata"', 'sans-serif'],
+        'headline': ['"Alata"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.15px', fontWeight: '400' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] grid grid-cols-1 lg:grid-cols-12" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Left Split Editorial Panel -->
+    <aside class="lg:col-span-5 bg-light-primary text-light-on-primary p-gutter-xl lg:p-section flex flex-col justify-between gap-gutter-xl">
+      <a href="index.html" class="flex items-center gap-gutter-sm">
+        <span class="flex h-10 w-10 items-center justify-center rounded-md bg-light-primary-container text-light-on-primary">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">handshake</span>
+        </span>
+        <div>
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-primary block leading-none">Local Connect</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-primary-container">Customer Account</span>
+        </div>
+      </a>
+
+      <div class="flex flex-col gap-gutter-lg">
+        <div class="rounded-xl overflow-hidden border border-light-primary-container max-w-sm">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCgjNUWElRyQRZ2npAynQoVn6DcwEwb5452kd9Kza_W1sB0pUwtmuRWMUnfeqLxeAHzK7hQDKCXYqju0wxXwAwrZr677i3Cc20F1boJzxQDpljMktlENtNaZp5F4IavnhzNLMw9S2wPMCoDM71LkzTYA5Nz1pjCVvuFWcqgaMm7tnRXlP_jR8lv87nGaMPGpa13V-wzbLyLkYY-nGHvTJu08vUdGphWkYEBsVDAzWdPvh6Bi_5WWt9azg" alt="Local technician calibrating home thermostat" class="w-full aspect-[4/3] object-cover">
+        </div>
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-primary text-balance">
+          Reliable neighborhood help, one tap away.
+        </h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-primary-container max-w-md">
+          Track bookings, save trusted tradespeople, and schedule doorstep visits with upfront pricing.
+        </p>
+      </div>
+
+      <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary-container">
+        Local Services, Connected · Verified across Bengaluru, Mumbai &amp; Delhi
+      </p>
+    </aside>
+
+    <!-- Right Split Form Area -->
+    <main class="lg:col-span-7 flex items-center justify-center p-gutter-md lg:p-section">
+      <div class="w-full max-w-md rounded-xl border border-light-outline-variant bg-light-surface-container-lowest p-gutter-xl shadow-sm flex flex-col gap-gutter-lg">
+        <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-sm">
+          <div class="flex gap-gutter-lg" role="tablist">
+            <button type="button" id="tabLogin" class="pb-2 border-b-2 border-light-primary font-title text-title-md text-light-primary">Sign In</button>
+            <button type="button" id="tabRegister" class="pb-2 border-b-2 border-transparent font-title text-title-md text-light-on-surface-variant hover:text-light-on-surface">Create Account</button>
+          </div>
+          <span class="rounded-full bg-amber-soft px-2.5 py-0.5 font-label text-label-sm text-light-secondary">Customer</span>
+        </div>
+
+        <form id="customerAuthForm" action="consumer-home.html" class="flex flex-col gap-gutter-md">
+          <label id="nameField" class="hidden flex-col gap-1.5">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Full name</span>
+            <input type="text" placeholder="e.g. Priya Deshmukh" class="h-11 rounded-md border border-light-outline-variant bg-light-surface-container-low px-gutter-md font-body text-body-md text-light-on-surface focus:border-light-primary focus:bg-light-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-light-primary">
+          </label>
+
+          <label class="flex flex-col gap-1.5">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Email address</span>
+            <input type="email" required placeholder="priya@neighborhood.in" class="h-11 rounded-md border border-light-outline-variant bg-light-surface-container-low px-gutter-md font-body text-body-md text-light-on-surface focus:border-light-primary focus:bg-light-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-light-primary">
+          </label>
+
+          <label class="flex flex-col gap-1.5">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Password</span>
+              <button type="button" id="forgotBtn" class="font-label text-label-sm text-light-secondary hover:underline">Forgot password?</button>
+            </div>
+            <input type="password" required placeholder="••••••••" class="h-11 rounded-md border border-light-outline-variant bg-light-surface-container-low px-gutter-md font-body text-body-md text-light-on-surface focus:border-light-primary focus:bg-light-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-light-primary">
+          </label>
+
+          <p id="forgotNotice" class="hidden rounded-md bg-amber-soft px-3 py-2 font-body text-body-sm text-light-secondary">
+            Password reset link sent to your email if an account exists.
+          </p>
+
+          <button type="submit" id="submitBtn" class="h-11 w-full rounded-md bg-light-primary font-label text-label-lg text-light-on-primary shadow-sm hover:bg-light-primary-container transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Sign In as Customer</span>
+          </button>
+        </form>
+
+        <!-- Clear Distinction: Customer vs Provider Registration -->
+        <div class="rounded-lg border border-light-outline-variant bg-light-surface-container-low p-gutter-md flex items-center justify-between gap-gutter-md">
+          <div>
+            <p data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Offering a local trade?</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Electricians, plumbers &amp; pros register separately.</p>
+          </div>
+          <a href="provider-login.html" class="shrink-0 font-label text-label-md text-light-primary hover:underline">Provider Portal →</a>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="js/script.js" defer></script>
+</body></html>

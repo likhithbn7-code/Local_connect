@@ -1,0 +1,353 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Local Connect — Provider Dashboard</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'amber-warm': '#B47B38',
+        'amber-soft': '#FFEEE0',
+        'forest-deep': '#1A3C34',
+        'success': '#1E6B4B',
+        'on-success': '#FFFFFF',
+        'warning': '#855312',
+        'on-warning': '#FFFFFF',
+        'light-primary': '#01261F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1A3C34',
+        'light-on-primary-container': '#D3F9ED',
+        'light-secondary': '#855312',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFDCBB',
+        'light-on-secondary-container': '#482900',
+        'light-tertiary': '#361812',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#4F2D26',
+        'light-on-tertiary-container': '#FFDAD3',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FBF9F5',
+        'light-on-background': '#1B1C1A',
+        'light-surface': '#FBF9F5',
+        'light-surface-dim': '#DBDAD6',
+        'light-surface-bright': '#FBF9F5',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F3EF',
+        'light-surface-container': '#EFEEEA',
+        'light-surface-container-high': '#EAE8E4',
+        'light-surface-container-highest': '#E4E2DE',
+        'light-on-surface': '#1B1C1A',
+        'light-surface-variant': '#DDE4E0',
+        'light-on-surface-variant': '#414846',
+        'light-outline': '#717976',
+        'light-outline-variant': '#C1C8C4',
+        'light-inverse-surface': '#30312E',
+        'light-inverse-on-surface': '#F2F0ED',
+        'light-inverse-primary': '#AACEC3',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#AACEC3',
+        'dark-on-primary': '#14362E',
+        'dark-primary-container': '#1A3C34',
+        'dark-on-primary-container': '#D3F9ED',
+        'dark-secondary': '#FCB970',
+        'dark-on-secondary': '#482900',
+        'dark-secondary-container': '#714300',
+        'dark-on-secondary-container': '#FFDCBB',
+        'dark-tertiary': '#EFBAB0',
+        'dark-on-tertiary': '#482821',
+        'dark-tertiary-container': '#4F2D26',
+        'dark-on-tertiary-container': '#FFDAD3',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131412',
+        'dark-on-background': '#E4E2DE',
+        'dark-surface': '#131412',
+        'dark-surface-dim': '#131412',
+        'dark-surface-bright': '#393937',
+        'dark-surface-container-lowest': '#0E0E0C',
+        'dark-surface-container-low': '#1B1C1A',
+        'dark-surface-container': '#1F201E',
+        'dark-surface-container-high': '#2A2A28',
+        'dark-surface-container-highest': '#343532',
+        'dark-on-surface': '#E4E2DE',
+        'dark-surface-variant': '#414846',
+        'dark-on-surface-variant': '#C1C8C4',
+        'dark-outline': '#8B928F',
+        'dark-outline-variant': '#414846',
+        'dark-inverse-surface': '#E4E2DE',
+        'dark-inverse-on-surface': '#30312E',
+        'dark-inverse-primary': '#43655C',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '56px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Alata"', 'sans-serif'],
+        'headline': ['"Alata"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.15px', fontWeight: '400' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] grid grid-cols-1 lg:grid-cols-12" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Professional Sidebar Navigation -->
+    <aside class="lg:col-span-3 xl:col-span-2 bg-light-primary text-light-on-primary p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+      <div class="flex flex-col gap-gutter-lg">
+        <a href="index.html" class="flex items-center gap-gutter-sm">
+          <span class="flex h-9 w-9 items-center justify-center rounded-md bg-light-primary-container text-light-on-primary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">handshake</span>
+          </span>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-primary leading-none">Local Connect</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-primary-container">Provider Portal</span>
+          </div>
+        </a>
+
+        <nav class="flex lg:flex-col gap-gutter-xs overflow-x-auto" aria-label="Provider navigation">
+          <a href="#overview" class="inline-flex items-center gap-gutter-sm rounded-md bg-light-primary-container px-gutter-md py-2.5 font-label text-label-md text-light-on-primary shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+            <span>Overview</span>
+          </a>
+          <a href="#requests" class="inline-flex items-center gap-gutter-sm rounded-md px-gutter-md py-2.5 font-label text-label-md text-light-on-primary-container hover:bg-light-primary-container hover:text-light-on-primary shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">inbox</span>
+            <span>Booking Requests</span>
+          </a>
+          <a href="#services" class="inline-flex items-center gap-gutter-sm rounded-md px-gutter-md py-2.5 font-label text-label-md text-light-on-primary-container hover:bg-light-primary-container hover:text-light-on-primary shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">handyman</span>
+            <span>My Services</span>
+          </a>
+          <a href="#availability" class="inline-flex items-center gap-gutter-sm rounded-md px-gutter-md py-2.5 font-label text-label-md text-light-on-primary-container hover:bg-light-primary-container hover:text-light-on-primary shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">calendar_month</span>
+            <span>Availability</span>
+          </a>
+          <a href="consumer-home.html" class="inline-flex items-center gap-gutter-sm rounded-md px-gutter-md py-2.5 font-label text-label-md text-light-on-primary-container hover:bg-light-primary-container hover:text-light-on-primary shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">swap_horiz</span>
+            <span>Customer View</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="hidden lg:flex items-center gap-gutter-sm border-t border-light-primary-container pt-gutter-md">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrBcAC1JUpz7-xGS9V0EGk5-wqnbKBeUXjYBFrJXTOFQ4LkSGy8NX4Vxz4-7qOTlZe25oD1pVG6lOAw70qKMcSjRo-nNxr3eMgQiWStxNpPPoXxqtjJPcRulqmdm2we9Lx_F2Zs4OCF1XY1hGWy_L9Q-LTaCyccJRzvnyvnVCiy1GRNDw6YbobLEanA1jwq3yC_1eIOaH6K1etbqV7YxKrZspzxzG9hBcVsj-OCPYGf55geMZM56QeWPc4zJ" alt="Arjun Nair" class="h-10 w-10 rounded-full object-cover shrink-0">
+        <div class="min-w-0">
+          <p data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-primary truncate">Arjun Nair</p>
+          <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-primary-container">Master Electrician</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Provider Workspace -->
+    <main id="overview" class="lg:col-span-9 xl:col-span-10 p-gutter-md lg:p-gutter-xl flex flex-col gap-gutter-xl">
+      <!-- Top Header + Profile Completion Indicator -->
+      <section class="flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-md border-b border-light-outline-variant pb-gutter-lg">
+        <div>
+          <p data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-light-secondary">PROVIDER WORKSPACE</p>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface mt-1">Welcome back, Arjun.</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Indiranagar &amp; Koramangala service zone · Verified since 2024</p>
+        </div>
+
+        <div class="rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md shadow-sm w-full lg:w-80 flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Profile completion</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary tabular-nums">85%</span>
+          </div>
+          <div class="h-2 w-full rounded-full bg-light-surface-container overflow-hidden">
+            <div class="h-2 rounded-full bg-light-primary w-[85%]"></div>
+          </div>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Add your electrical license PDF to reach 100%.</p>
+        </div>
+      </section>
+
+      <!-- Overview Metric Cards -->
+      <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-md">
+        <article class="rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg shadow-sm flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Total Bookings</span>
+          <p data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary tabular-nums">142</p>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">+12 this month</span>
+        </article>
+
+        <article class="rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg shadow-sm flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Pending Requests</span>
+          <p id="pendingCount" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-secondary tabular-nums">3</p>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Awaiting your response</span>
+        </article>
+
+        <article class="rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg shadow-sm flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Completed Jobs</span>
+          <p data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary tabular-nums">134</p>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">98% on-time arrival</span>
+        </article>
+
+        <article class="rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg shadow-sm flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Average Rating</span>
+          <p data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface tabular-nums">4.9 ★</p>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">From 121 verified reviews</span>
+        </article>
+      </section>
+
+      <!-- Recent Booking Requests with Accept / Reject -->
+      <section id="requests" class="flex flex-col gap-gutter-md">
+        <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Recent booking requests</h2>
+        <div class="flex flex-col gap-gutter-md">
+          <article class="request-row rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-1">
+              <div class="flex items-center gap-gutter-sm">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">MCB Trip &amp; Earthing Inspection</h3>
+                <span class="status-pill rounded-full bg-amber-soft px-2.5 py-0.5 font-label text-label-sm text-light-secondary">Pending</span>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Customer: Priya Deshmukh · 12th Main, Indiranagar · Today, 4:30 PM · Est. ₹450</p>
+            </div>
+            <div class="flex items-center gap-gutter-sm shrink-0">
+              <button type="button" class="accept-btn h-10 rounded-md bg-light-primary px-gutter-md font-label text-label-md text-light-on-primary hover:bg-light-primary-container">Accept</button>
+              <button type="button" class="reject-btn h-10 rounded-md border border-light-outline-variant bg-light-surface px-gutter-md font-label text-label-md text-light-error hover:bg-light-error-container">Reject</button>
+            </div>
+          </article>
+
+          <article class="request-row rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-1">
+              <div class="flex items-center gap-gutter-sm">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Smart Ceiling Fan Installation (2 units)</h3>
+                <span class="status-pill rounded-full bg-amber-soft px-2.5 py-0.5 font-label text-label-sm text-light-secondary">Pending</span>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Customer: Rohan Mehta · 4th Block, Koramangala · Tomorrow, 10:00 AM · Est. ₹700</p>
+            </div>
+            <div class="flex items-center gap-gutter-sm shrink-0">
+              <button type="button" class="accept-btn h-10 rounded-md bg-light-primary px-gutter-md font-label text-label-md text-light-on-primary hover:bg-light-primary-container">Accept</button>
+              <button type="button" class="reject-btn h-10 rounded-md border border-light-outline-variant bg-light-surface px-gutter-md font-label text-label-md text-light-error hover:bg-light-error-container">Reject</button>
+            </div>
+          </article>
+
+          <article class="request-row rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-1">
+              <div class="flex items-center gap-gutter-sm">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Kitchen Appliance Dedicated Socket</h3>
+                <span class="status-pill rounded-full bg-amber-soft px-2.5 py-0.5 font-label text-label-sm text-light-secondary">Pending</span>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Customer: Ananya Rao · Domlur Layout · Tomorrow, 2:00 PM · Est. ₹550</p>
+            </div>
+            <div class="flex items-center gap-gutter-sm shrink-0">
+              <button type="button" class="accept-btn h-10 rounded-md bg-light-primary px-gutter-md font-label text-label-md text-light-on-primary hover:bg-light-primary-container">Accept</button>
+              <button type="button" class="reject-btn h-10 rounded-md border border-light-outline-variant bg-light-surface px-gutter-md font-label text-label-md text-light-error hover:bg-light-error-container">Reject</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Services Management & Availability Overview -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+        <div id="services" class="lg:col-span-7 rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Services management</h2>
+            <button type="button" class="font-label text-label-md text-light-primary hover:underline">+ Add service</button>
+          </div>
+          <div class="divide-y divide-light-outline-variant">
+            <div class="py-3 flex items-center justify-between gap-gutter-md">
+              <div>
+                <p data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Electrical Diagnostics &amp; Inspection</p>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">45 mins · ₹450 base visit</p>
+              </div>
+              <span class="rounded-full bg-light-primary-container px-2.5 py-0.5 font-label text-label-sm text-light-on-primary-container">Active</span>
+            </div>
+            <div class="py-3 flex items-center justify-between gap-gutter-md">
+              <div>
+                <p data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Inverter &amp; UPS Installation</p>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">90 mins · ₹850 flat rate</p>
+              </div>
+              <span class="rounded-full bg-light-primary-container px-2.5 py-0.5 font-label text-label-sm text-light-on-primary-container">Active</span>
+            </div>
+            <div class="py-3 flex items-center justify-between gap-gutter-md">
+              <div>
+                <p data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Ceiling Fan &amp; Fixture Mounting</p>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">60 mins · ₹350 per unit</p>
+              </div>
+              <span class="rounded-full bg-light-primary-container px-2.5 py-0.5 font-label text-label-sm text-light-on-primary-container">Active</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="availability" class="lg:col-span-5 rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Availability overview</h2>
+            <span class="rounded-full bg-light-primary-container px-2.5 py-0.5 font-label text-label-sm text-light-on-primary-container">Online</span>
+          </div>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Standard hours: 8:30 AM – 7:30 PM</p>
+          <div class="grid grid-cols-7 gap-1.5 text-center">
+            <span class="rounded-md bg-light-primary py-2 font-label text-label-sm text-light-on-primary">Mon</span>
+            <span class="rounded-md bg-light-primary py-2 font-label text-label-sm text-light-on-primary">Tue</span>
+            <span class="rounded-md bg-light-primary py-2 font-label text-label-sm text-light-on-primary">Wed</span>
+            <span class="rounded-md bg-light-primary py-2 font-label text-label-sm text-light-on-primary">Thu</span>
+            <span class="rounded-md bg-light-primary py-2 font-label text-label-sm text-light-on-primary">Fri</span>
+            <span class="rounded-md bg-light-primary py-2 font-label text-label-sm text-light-on-primary">Sat</span>
+            <span class="rounded-md bg-light-surface-container py-2 font-label text-label-sm text-light-on-surface-variant">Sun</span>
+          </div>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Today&#39;s open slots: 2:30 PM, 6:00 PM</p>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="js/script.js" defer></script>
+</body></html>

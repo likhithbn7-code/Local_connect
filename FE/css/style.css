@@ -1,0 +1,85 @@
+/* ==========================================================================
+   Local Connect — Shared Styles
+   Preserves 100% of the original Stitch Tailwind styling without overrides.
+   ========================================================================== */
+
+/* Google Material Symbols Outlined Icon Styling */
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+/* Keyframe Animations for Smooth Surface & Role Transitions */
+@keyframes lcSurfaceEnter {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes lcVisualEnter {
+  from {
+    opacity: 0;
+    transform: scale(0.98) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes lcRoleEnter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Animation Utility Classes */
+.lc-enter-1 {
+  animation: lcSurfaceEnter 480ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+.lc-enter-2 {
+  animation: lcSurfaceEnter 560ms cubic-bezier(0.2, 0, 0, 1) 100ms both;
+}
+
+.lc-enter-3 {
+  animation: lcVisualEnter 640ms cubic-bezier(0.2, 0, 0, 1) 180ms both;
+}
+
+.lc-role-enter {
+  animation: lcRoleEnter 420ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+/* Page Exit Transition */
+.lc-page-exit {
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: opacity 220ms cubic-bezier(0.2, 0, 0, 1), transform 220ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* Respect user's motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .lc-enter-1,
+  .lc-enter-2,
+  .lc-enter-3,
+  .lc-role-enter {
+    animation: none;
+  }
+}

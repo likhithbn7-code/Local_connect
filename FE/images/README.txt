@@ -1,0 +1,1 @@
+The supplied Stitch HTML references some images hosted on Google image/CDN URLs. Those source URLs have been preserved in the HTML. No local image files were included in the uploaded export, so this folder is reserved for locally licensed project images when the team adds them.
