@@ -10,6 +10,8 @@ const mongoUri = process.env.MONGO_URI || '';
 const clientUrl = process.env.CLIENT_URL || 'http://localhost:5173';
 const jwtSecret = process.env.JWT_SECRET || '';
 const jwtExpiresIn = process.env.JWT_EXPIRES_IN || '7d';
+const razorpayKeyId = process.env.RAZORPAY_KEY_ID || '';
+const razorpayKeySecret = process.env.RAZORPAY_KEY_SECRET || '';
 
 // In production, refuse to boot with missing critical configuration
 if (nodeEnv === 'production' && !mongoUri) {
@@ -36,4 +38,6 @@ module.exports = {
   clientUrl,
   jwtSecret,
   jwtExpiresIn,
+  razorpayKeyId,
+  razorpayKeySecret,
 };

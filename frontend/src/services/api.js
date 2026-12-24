@@ -127,3 +127,10 @@ export const notificationApi = {
   markRead: (id) => apiRequest(`/notifications/${id}/read`, { method: 'PATCH' }),
   markAllRead: () => apiRequest('/notifications/read-all', { method: 'PATCH' }),
 };
+
+export const paymentApi = {
+  getConfig: () => apiRequest('/payments/config'),
+  createOrder: (requestId) => apiRequest('/payments/order', { method: 'POST', body: { requestId } }),
+  verify: (payload) => apiRequest('/payments/verify', { method: 'POST', body: payload }),
+  listMine: () => apiRequest('/payments/mine'),
+};

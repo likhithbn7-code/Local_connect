@@ -6,7 +6,7 @@
 
 ## Project Status
 
-- **Current Phase:** Phase 7 — Ratings, Reviews & Notifications (completed)
+- **Current Phase:** Phase 8 — Razorpay Payment Integration (completed)
 - **Active Branch:** `dev` (`main`, `origin/frontend`, and `origin/backend` preserved intact)
 
 > Note: The original static HTML/Tailwind UI prototype from Google Stitch remains untouched on the `origin/frontend` branch inside `FE/` as a design reference.
@@ -132,6 +132,8 @@ Copy-Item .env.example .env
 | `CLIENT_URL` | Allowed frontend origin(s) for CORS (comma-separated) | `http://localhost:5173` |
 | `JWT_SECRET` | Random secret string (32+ chars) for signing JWTs | Generate with `node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"` |
 | `JWT_EXPIRES_IN` | JWT lifetime | `7d` |
+| `RAZORPAY_KEY_ID` | Razorpay test Key ID (safe to expose to Checkout) | `rzp_test_...` |
+| `RAZORPAY_KEY_SECRET` | Razorpay test Key Secret (server-only, used for HMAC-SHA256 verification) | From Razorpay Dashboard |
 
 > **Security:** Never commit `.env` files, passwords, API keys, or database credentials to GitHub.
 
@@ -250,6 +252,14 @@ Authorization: Bearer <your_jwt_token>
 | `PATCH` | `/api/v1/notifications/read-all` | Mark all notifications as read | Authenticated |
 | `PATCH` | `/api/v1/notifications/:id/read` | Mark one notification as read | Owner |
 
+### Payments — Razorpay (Phase 8)
+| Method | Endpoint | Description | Access |
+| :--- | :--- | :--- | :--- |
+| `GET` | `/api/v1/payments/config` | Returns `{ configured, keyId }` (never exposes secret) | Authenticated |
+| `POST` | `/api/v1/payments/order` | Creates a Razorpay order using the locked booking price | `customer` only |
+| `POST` | `/api/v1/payments/verify` | Verifies HMAC-SHA256 signature and records payment | `customer` only |
+| `GET` | `/api/v1/payments/mine` | Payment history and receipts | `customer` / `provider` |
+
 ---
 
 ## Development Roadmap
@@ -261,6 +271,6 @@ Authorization: Bearer <your_jwt_token>
 5. **Phase 5:** Location-based discovery, interactive Leaflet map, radius/price/rating filters ✅
 6. **Phase 6:** Service requests & status tracking ✅
 7. **Phase 7:** Ratings, reviews & notifications ✅
-8. **Phase 8:** Payment integration (test/sandbox mode)
+8. **Phase 8:** Payment integration (Razorpay test/sandbox mode) ✅
 9. **Phase 9:** Admin dashboard
 10. **Phase 10:** Security hardening, testing & deployment prep

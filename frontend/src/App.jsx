@@ -9,6 +9,7 @@ import CustomerDashboardPage from './pages/CustomerDashboardPage';
 import ProviderDashboardPage from './pages/ProviderDashboardPage';
 import RequestsPage from './pages/RequestsPage';
 import NotificationsPage from './pages/NotificationsPage';
+import PaymentsPage from './pages/PaymentsPage';
 import ProfilePage from './pages/ProfilePage';
 import NotFoundPage from './pages/NotFoundPage';
 
@@ -43,6 +44,14 @@ export default function App() {
             element={
               <ProtectedRoute>
                 <NotificationsPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/payments"
+            element={
+              <ProtectedRoute allowedRoles={['customer', 'provider']}>
+                <PaymentsPage />
               </ProtectedRoute>
             }
           />

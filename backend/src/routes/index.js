@@ -8,6 +8,7 @@ const providerRoutes = require('./providerRoutes');
 const requestRoutes = require('./requestRoutes');
 const reviewRoutes = require('./reviewRoutes');
 const notificationRoutes = require('./notificationRoutes');
+const paymentRoutes = require('./paymentRoutes');
 
 const router = express.Router();
 
@@ -32,8 +33,10 @@ router.use('/requests', requestRoutes);
 router.use('/reviews', reviewRoutes);
 router.use('/notifications', notificationRoutes);
 
+// Phase 8 routes
+router.use('/payments', paymentRoutes);
+
 // Future phase routes will be mounted here:
-// router.use('/payments', paymentRoutes);
 // router.use('/admin', adminRoutes);
 
 module.exports = router;

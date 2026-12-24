@@ -66,6 +66,11 @@ export default function Navbar() {
                 Requests
               </NavLink>
             )}
+            {isAuthenticated && (user?.role === 'customer' || user?.role === 'provider') && (
+              <NavLink to="/payments" className="nav-link" onClick={closeMenu}>
+                Payments
+              </NavLink>
+            )}
             {isAuthenticated && (
               <NavLink to="/notifications" className="nav-link" onClick={closeMenu}>
                 Alerts

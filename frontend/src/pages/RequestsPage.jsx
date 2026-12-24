@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { requestApi, reviewApi } from '../services/api';
+import { paymentApi, requestApi, reviewApi } from '../services/api';
 import { useAuth } from '../context/AuthContext';
+import { loadRazorpayScript } from '../utils/loadRazorpay';
 import Alert from '../components/Alert';
 import ReviewModal from '../components/ReviewModal';
 
@@ -77,6 +78,59 @@ export default function RequestsPage() {
           : prev.map((item) => (item._id === reqId ? updated : item))
       );
       setSuccess(res.message);
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setBusyId('');
+    }
+  }
+
+  async function handlePayNow(reqItem) {
+    setBusyId(reqItem._id);
+    setError('');
+    setSuccess('');
+
+    try {
+      const orderRes = await paymentApi.createOrder(reqItem._id);
+      const { keyId, order } = orderRes.data;
+      await loadRazorpayScript();
+
+      const checkout = new window.Razorpay({
+        key: keyId,
+        amount: order.amount,
+        currency: order.currency,
+        name: 'Local Connect',
+        description: reqItem.serviceSnapshot?.title || 'Local Service Booking',
+        order_id: order.id,
+        prefill: {
+          name: user?.fullName || '',
+          email: user?.email || '',
+          contact: user?.phone || '',
+        },
+        theme: { color: '#1A3C34' },
+        handler: async (response) => {
+          try {
+            await paymentApi.verify({
+              razorpay_order_id: response.razorpay_order_id,
+              razorpay_payment_id: response.razorpay_payment_id,
+              razorpay_signature: response.razorpay_signature,
+            });
+            setRequests((prev) =>
+              prev.map((item) =>
+                item._id === reqItem._id ? { ...item, paymentStatus: 'paid' } : item
+              )
+            );
+            setSuccess('Payment verified! Thank you for booking with Local Connect.');
+          } catch (verifyErr) {
+            setError(verifyErr.message);
+          }
+        },
+      });
+
+      checkout.on('payment.failed', (failure) => {
+        setError(failure.error?.description || 'Payment failed. Please try again.');
+      });
+      checkout.open();
     } catch (err) {
       setError(err.message);
     } finally {
@@ -166,6 +220,9 @@ export default function RequestsPage() {
                       <span className="badge badge-neutral">
                         ₹{Number(reqItem.serviceSnapshot?.price || 0).toLocaleString()}
                       </span>
+                      {reqItem.paymentStatus === 'paid' && (
+                        <span className="badge badge-success">Paid ✓</span>
+                      )}
                     </div>
                   </div>
 
@@ -264,6 +321,19 @@ export default function RequestsPage() {
                             onClick={() => handleStatusChange(reqItem._id, 'cancelled')}
                           >
                             Cancel Request
+                          </button>
+                        )}
+
+                      {!isProvider &&
+                        reqItem.paymentStatus !== 'paid' &&
+                        ['accepted', 'in_progress', 'completed'].includes(reqItem.status) && (
+                          <button
+                            type="button"
+                            className="btn btn-primary btn-sm"
+                            disabled={isBusy}
+                            onClick={() => handlePayNow(reqItem)}
+                          >
+                            Pay ₹{Number(reqItem.serviceSnapshot?.price || 0).toLocaleString()}
                           </button>
                         )}
 
