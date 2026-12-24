@@ -30,8 +30,13 @@ export default function AuthPage() {
   useEffect(() => {
     if (isAuthenticated && user) {
       const from = location.state?.from;
-      const target = from || (user.role === 'provider' ? '/provider/dashboard' : '/explore');
-      navigate(target, { replace: true });
+      const fallback =
+        user.role === 'admin'
+          ? '/admin'
+          : user.role === 'provider'
+            ? '/provider/dashboard'
+            : '/explore';
+      navigate(from || fallback, { replace: true });
     }
   }, [isAuthenticated, user, location.state, navigate]);
 
@@ -55,9 +60,13 @@ export default function AuthPage() {
       }
 
       const from = location.state?.from;
-      const target =
-        from || (signedInUser.role === 'provider' ? '/provider/dashboard' : '/explore');
-      navigate(target, { replace: true });
+      const fallback =
+        signedInUser.role === 'admin'
+          ? '/admin'
+          : signedInUser.role === 'provider'
+            ? '/provider/dashboard'
+            : '/explore';
+      navigate(from || fallback, { replace: true });
     } catch (err) {
       setError(err.message);
     } finally {

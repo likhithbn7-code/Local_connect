@@ -74,6 +74,9 @@ export const profileApi = {
 
 export const categoryApi = {
   list: () => apiRequest('/categories'),
+  create: (data) => apiRequest('/categories', { method: 'POST', body: data }),
+  update: (id, data) => apiRequest(`/categories/${id}`, { method: 'PATCH', body: data }),
+  deactivate: (id) => apiRequest(`/categories/${id}`, { method: 'DELETE' }),
 };
 
 export const serviceApi = {
@@ -133,4 +136,26 @@ export const paymentApi = {
   createOrder: (requestId) => apiRequest('/payments/order', { method: 'POST', body: { requestId } }),
   verify: (payload) => apiRequest('/payments/verify', { method: 'POST', body: payload }),
   listMine: () => apiRequest('/payments/mine'),
+};
+
+export const adminApi = {
+  stats: () => apiRequest('/admin/stats'),
+  listUsers: (params = {}) => {
+    const search = new URLSearchParams();
+    Object.entries(params).forEach(([k, v]) => {
+      if (v !== undefined && v !== null && v !== '') search.set(k, String(v));
+    });
+    const qs = search.toString();
+    return apiRequest(`/admin/users${qs ? `?${qs}` : ''}`);
+  },
+  setUserStatus: (id, isActive) =>
+    apiRequest(`/admin/users/${id}/status`, { method: 'PATCH', body: { isActive } }),
+  verifyProvider: (userId, verificationStatus) =>
+    apiRequest(`/admin/providers/${userId}/verify`, {
+      method: 'PATCH',
+      body: { verificationStatus },
+    }),
+  listCategories: () => apiRequest('/admin/categories'),
+  listRequests: (status = '') =>
+    apiRequest(`/admin/requests${status ? `?status=${encodeURIComponent(status)}` : ''}`),
 };

@@ -6,7 +6,7 @@
 
 ## Project Status
 
-- **Current Phase:** Phase 8 — Razorpay Payment Integration (completed)
+- **Current Phase:** Phase 9 — Admin Dashboard (completed)
 - **Active Branch:** `dev` (`main`, `origin/frontend`, and `origin/backend` preserved intact)
 
 > Note: The original static HTML/Tailwind UI prototype from Google Stitch remains untouched on the `origin/frontend` branch inside `FE/` as a design reference.
@@ -148,6 +148,10 @@ npm start
 
 # Optional: seed the 8 core service categories (idempotent, safe to re-run)
 npm run seed:categories
+
+# Optional: create an admin account securely via environment variables
+$env:ADMIN_NAME="Site Admin"; $env:ADMIN_EMAIL="admin@yourdomain.com"; $env:ADMIN_PASSWORD="StrongPassword123!"
+npm run create:admin
 ```
 
 ---
@@ -260,6 +264,16 @@ Authorization: Bearer <your_jwt_token>
 | `POST` | `/api/v1/payments/verify` | Verifies HMAC-SHA256 signature and records payment | `customer` only |
 | `GET` | `/api/v1/payments/mine` | Payment history and receipts | `customer` / `provider` |
 
+### Admin Dashboard (Phase 9)
+| Method | Endpoint | Description | Access |
+| :--- | :--- | :--- | :--- |
+| `GET` | `/api/v1/admin/stats` | Live KPI counts (users, providers, services, requests, revenue) | `admin` only |
+| `GET` | `/api/v1/admin/users` | Paginated user/provider directory with search & filters | `admin` only |
+| `PATCH` | `/api/v1/admin/users/:id/status` | Activate or deactivate a user account | `admin` only |
+| `PATCH` | `/api/v1/admin/providers/:userId/verify` | Set provider `verificationStatus` (`pending`/`verified`/`rejected`) | `admin` only |
+| `GET` | `/api/v1/admin/categories` | List all categories (including inactive) | `admin` only |
+| `GET` | `/api/v1/admin/requests` | Platform-wide service request oversight | `admin` only |
+
 ---
 
 ## Development Roadmap
@@ -272,5 +286,5 @@ Authorization: Bearer <your_jwt_token>
 6. **Phase 6:** Service requests & status tracking ✅
 7. **Phase 7:** Ratings, reviews & notifications ✅
 8. **Phase 8:** Payment integration (Razorpay test/sandbox mode) ✅
-9. **Phase 9:** Admin dashboard
+9. **Phase 9:** Admin dashboard ✅
 10. **Phase 10:** Security hardening, testing & deployment prep

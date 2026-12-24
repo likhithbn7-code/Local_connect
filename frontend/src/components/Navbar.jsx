@@ -61,6 +61,11 @@ export default function Navbar() {
                 Provider Portal
               </NavLink>
             )}
+            {isAuthenticated && user?.role === 'admin' && (
+              <NavLink to="/admin" className="nav-link" onClick={closeMenu}>
+                Admin
+              </NavLink>
+            )}
             {isAuthenticated && (user?.role === 'customer' || user?.role === 'provider') && (
               <NavLink to="/requests" className="nav-link" onClick={closeMenu}>
                 Requests
