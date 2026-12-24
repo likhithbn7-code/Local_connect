@@ -6,7 +6,7 @@
 
 ## Project Status
 
-- **Current Phase:** Phase 4 — React.js Frontend Foundation, Auth & Profile UI (completed)
+- **Current Phase:** Phase 5 — Location-Based Discovery, Interactive Leaflet Map & Filters (completed)
 - **Active Branch:** `dev` (`main`, `origin/frontend`, and `origin/backend` preserved intact)
 
 > Note: The original static HTML/Tailwind UI prototype from Google Stitch remains untouched on the `origin/frontend` branch inside `FE/` as a design reference.
@@ -21,7 +21,7 @@
 | **Backend** | Node.js (v20+), Express.js (v5), JavaScript, REST APIs |
 | **Database** | MongoDB Atlas, Mongoose (v9) |
 | **Auth** | JWT (`jsonwebtoken`), `bcryptjs`, Role-Based Authorization (`customer`, `provider`, `admin`) |
-| **Maps** *(Phase 5)* | Leaflet.js, OpenStreetMap, Browser Geolocation API |
+| **Maps** | Leaflet.js, OpenStreetMap, Browser Geolocation API, MongoDB `$geoNear` (`2dsphere`) |
 | **Security & Tooling** | Helmet, CORS, Morgan, dotenv, Git, GitHub, npm, Postman |
 
 ---
@@ -226,6 +226,11 @@ Authorization: Bearer <your_jwt_token>
 | `PATCH` | `/api/v1/services/:id` | Update own service listing (price, description, availability, etc.) | Owner (`provider`) |
 | `DELETE` | `/api/v1/services/:id` | Delete a service listing | Owner (`provider`) or `admin` |
 
+### Nearby Provider Discovery (Phase 5)
+| Method | Endpoint | Description | Access |
+| :--- | :--- | :--- | :--- |
+| `GET` | `/api/v1/providers/nearby` | Geospatial `$geoNear` search with `lat`, `lng`, `radiusKm`, `category`, `search`, `minPrice`, `maxPrice`, `minRating`, `availableOnly`, `sort`, `page`, `limit` | Public |
+
 ---
 
 ## Development Roadmap
@@ -234,7 +239,7 @@ Authorization: Bearer <your_jwt_token>
 2. **Phase 2:** Authentication & authorization (customer, provider, admin, JWT, bcryptjs) & profiles ✅
 3. **Phase 3:** Service categories & provider service listings (CRUD, pricing, availability) ✅
 4. **Phase 4:** React.js frontend foundation, design tokens, auth & profile UI ✅
-5. **Phase 5:** Location-based discovery, interactive Leaflet map, radius/price/rating filters
+5. **Phase 5:** Location-based discovery, interactive Leaflet map, radius/price/rating filters ✅
 6. **Phase 6:** Service requests & status tracking
 7. **Phase 7:** Ratings, reviews & notifications
 8. **Phase 8:** Payment integration (test/sandbox mode)

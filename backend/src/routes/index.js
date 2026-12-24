@@ -4,6 +4,7 @@ const authRoutes = require('./authRoutes');
 const profileRoutes = require('./profileRoutes');
 const categoryRoutes = require('./categoryRoutes');
 const serviceRoutes = require('./serviceRoutes');
+const providerRoutes = require('./providerRoutes');
 
 const router = express.Router();
 
@@ -18,8 +19,10 @@ router.use('/profiles', profileRoutes);
 router.use('/categories', categoryRoutes);
 router.use('/services', serviceRoutes);
 
+// Phase 5 routes
+router.use('/providers', providerRoutes);
+
 // Future phase routes will be mounted here:
-// router.use('/providers', providerRoutes);
 // router.use('/requests', requestRoutes);
 // router.use('/reviews', reviewRoutes);
 // router.use('/notifications', notificationRoutes);

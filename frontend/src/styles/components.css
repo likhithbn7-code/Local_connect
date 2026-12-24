@@ -673,3 +673,132 @@
   gap: var(--space-3);
   flex-wrap: wrap;
 }
+
+/* ---- Phase 5: Geospatial Discovery & Interactive Leaflet Map ---- */
+.discovery-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: var(--space-6);
+  align-items: start;
+}
+
+.map-panel {
+  position: sticky;
+  top: calc(var(--header-height) + var(--space-4));
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--outline-variant);
+  background: var(--surface-low);
+  box-shadow: var(--shadow-sm);
+}
+
+.leaflet-map-canvas {
+  width: 100%;
+  height: 560px;
+  z-index: 1;
+}
+
+.provider-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  background: var(--surface-lowest);
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+  box-shadow: var(--shadow-sm);
+  transition: border-color var(--duration-fast), box-shadow var(--duration-fast);
+}
+
+.provider-card.selected {
+  border-color: var(--amber-warm);
+  box-shadow: 0 0 0 3px rgba(180, 123, 56, 0.18), var(--shadow-md);
+}
+
+.lc-map-pin {
+  width: 30px;
+  height: 30px;
+  border-radius: 9999px 9999px 9999px 0;
+  transform: rotate(-45deg);
+  background: var(--forest-deep);
+  border: 2px solid #ffffff;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.28);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lc-map-pin.active {
+  background: var(--amber-warm);
+  transform: rotate(-45deg) scale(1.16);
+}
+
+.lc-map-pin span {
+  transform: rotate(45deg);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.lc-user-pin {
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: #1d6ef5;
+  border: 3px solid #ffffff;
+  box-shadow: 0 0 0 6px rgba(29, 110, 245, 0.22);
+}
+
+.discovery-filters {
+  display: grid;
+  grid-template-columns: 1.8fr 1fr 1fr 1fr 1fr;
+  gap: var(--space-3);
+  align-items: end;
+}
+
+.range-input {
+  width: 100%;
+  accent-color: var(--forest-deep);
+  cursor: pointer;
+}
+
+.mobile-view-toggle {
+  display: none;
+}
+
+@media (max-width: 980px) {
+  .discovery-filters {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .discovery-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .map-panel {
+    position: relative;
+    top: 0;
+  }
+
+  .leaflet-map-canvas {
+    height: 400px;
+  }
+
+  .mobile-view-toggle {
+    display: flex;
+  }
+
+  .discovery-layout.hide-map .map-panel {
+    display: none;
+  }
+
+  .discovery-layout.hide-list .provider-list-col {
+    display: none;
+  }
+}
+
+@media (max-width: 540px) {
+  .discovery-filters {
+    grid-template-columns: 1fr;
+  }
+}

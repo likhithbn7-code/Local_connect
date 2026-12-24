@@ -92,3 +92,16 @@ export const serviceApi = {
   update: (id, data) => apiRequest(`/services/${id}`, { method: 'PATCH', body: data }),
   remove: (id) => apiRequest(`/services/${id}`, { method: 'DELETE' }),
 };
+
+export const providerApi = {
+  nearby: (params = {}) => {
+    const search = new URLSearchParams();
+    Object.entries(params).forEach(([key, value]) => {
+      if (value !== undefined && value !== null && value !== '') {
+        search.set(key, String(value));
+      }
+    });
+    const qs = search.toString();
+    return apiRequest(`/providers/nearby${qs ? `?${qs}` : ''}`);
+  },
+};
