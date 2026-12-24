@@ -6,7 +6,7 @@
 
 ## Project Status
 
-- **Current Phase:** Phase 9 — Admin Dashboard (completed)
+- **Current Phase:** Phase 10 — Security Hardening, Testing & Deployment Prep (completed — all 16 modules built)
 - **Active Branch:** `dev` (`main`, `origin/frontend`, and `origin/backend` preserved intact)
 
 > Note: The original static HTML/Tailwind UI prototype from Google Stitch remains untouched on the `origin/frontend` branch inside `FE/` as a design reference.
@@ -287,4 +287,45 @@ Authorization: Bearer <your_jwt_token>
 7. **Phase 7:** Ratings, reviews & notifications ✅
 8. **Phase 8:** Payment integration (Razorpay test/sandbox mode) ✅
 9. **Phase 9:** Admin dashboard ✅
-10. **Phase 10:** Security hardening, testing & deployment prep
+10. **Phase 10:** Security hardening, testing & deployment prep ✅
+
+---
+
+## Testing with Postman
+
+Import [`docs/Local_Connect.postman_collection.json`](docs/Local_Connect.postman_collection.json) into Postman.
+- Set the `baseUrl` collection variable (`http://localhost:5000/api/v1` locally, or your deployed API URL).
+- Running **Auth → Login** automatically stores your JWT into `{{token}}` for every protected request.
+
+---
+
+## Security Features Included
+
+- Password hashing with `bcryptjs` (cost factor `12`) and `select: false` on `password`
+- Stateless JWT authentication (`Authorization: Bearer <token>`) with role-based guards (`customer`, `provider`, `admin`)
+- Rate limiting on `/api/v1` (`300 req / 15 min`) and stricter limits on `/auth/login` + `/auth/register` (`30 req / 15 min`)
+- `helmet` security headers, `x-powered-by` disabled, and origin-restricted CORS (`CLIENT_URL`)
+- Input allowlisting preventing mass assignment (`role`, `isActive`) and escaped regex search
+- Razorpay server-side order pricing + constant-time `HMAC-SHA256` signature verification (`crypto.timingSafeEqual`)
+- `.env` files strictly excluded from Git via `.gitignore`
+
+---
+
+## Deployment Guide
+
+### 1. Database — MongoDB Atlas
+- Create/reuse your M0+ cluster, set a strong database user password, and configure Network Access for your backend host.
+- Run `npm run seed:categories` once and create your first admin via `npm run create:admin`.
+
+### 2. Backend — Render / Railway
+- Root directory: `backend`
+- Build command: `npm install`
+- Start command: `npm start`
+- Environment variables: `NODE_ENV=production`, `PORT=5000`, `MONGO_URI`, `JWT_SECRET` (32+ random chars), `JWT_EXPIRES_IN=7d`, `CLIENT_URL=<your-frontend-url>`, `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`
+
+### 3. Frontend — Vercel / Netlify
+- Root directory: `frontend`
+- Build command: `npm run build`
+- Output directory: `dist`
+- Environment variable: `VITE_API_URL=https://<your-backend-url>/api/v1`
+- SPA refresh rewrites are preconfigured in `frontend/vercel.json` and `frontend/public/_redirects`.

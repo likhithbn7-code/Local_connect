@@ -4,16 +4,23 @@ const helmet = require('helmet');
 const morgan = require('morgan');
 
 const { clientUrl, nodeEnv } = require('./config/env');
+const { apiLimiter, authLimiter } = require('./middleware/rateLimit');
 const apiRoutes = require('./routes');
 const notFound = require('./middleware/notFound');
 const errorHandler = require('./middleware/errorHandler');
 
 const app = express();
 
-// Set secure HTTP response headers
+// Trust the first proxy hop in production (Render / Railway / Nginx) for accurate req.ip
+if (nodeEnv === 'production') {
+  app.set('trust proxy', 1);
+}
+
+// Set secure HTTP response headers and hide Express fingerprint
+app.disable('x-powered-by');
 app.use(helmet());
 
-// Restrict browser requests to the configured frontend origin
+// Restrict browser requests to the configured frontend origin(s)
 const allowedOrigins = clientUrl
   .split(',')
   .map((origin) => origin.trim())
@@ -50,6 +57,11 @@ app.get('/', (req, res) => {
     message: 'Welcome to the Local Connect API. Check /api/v1/health for server status.',
   });
 });
+
+// Rate limiting: stricter limit on login/register to slow brute-force attempts
+app.use('/api/v1/auth/login', authLimiter);
+app.use('/api/v1/auth/register', authLimiter);
+app.use('/api/v1', apiLimiter);
 
 // Mount versioned REST API routes
 app.use('/api/v1', apiRoutes);
