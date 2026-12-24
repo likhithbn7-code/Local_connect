@@ -6,7 +6,7 @@
 
 ## Project Status
 
-- **Current Phase:** Phase 3 — Service Categories & Provider Service Listings (completed)
+- **Current Phase:** Phase 4 — React.js Frontend Foundation, Auth & Profile UI (completed)
 - **Active Branch:** `dev` (`main`, `origin/frontend`, and `origin/backend` preserved intact)
 
 > Note: The original static HTML/Tailwind UI prototype from Google Stitch remains untouched on the `origin/frontend` branch inside `FE/` as a design reference.
@@ -17,7 +17,7 @@
 
 | Layer | Technology |
 | :--- | :--- |
-| **Frontend** *(Phase 4+)* | React.js, JavaScript, HTML5, CSS3, Responsive Design |
+| **Frontend** | React.js (v19), Vite (v6), React Router (v7), Pure CSS3 Design Tokens, Responsive Design |
 | **Backend** | Node.js (v20+), Express.js (v5), JavaScript, REST APIs |
 | **Database** | MongoDB Atlas, Mongoose (v9) |
 | **Auth** | JWT (`jsonwebtoken`), `bcryptjs`, Role-Based Authorization (`customer`, `provider`, `admin`) |
@@ -75,7 +75,34 @@ Local_connect/
 │       │   └── serviceValidator.js     # Service listing & query filter validation
 │       ├── app.js                      # Express app & middleware pipeline
 │       └── server.js                   # HTTP server bootstrap & graceful shutdown
-└── frontend/                           # React.js app (Phase 4+)
+└── frontend/                           # React.js + Vite SPA
+    ├── .env.example
+    ├── index.html                      # Google Fonts (Alata, Instrument Sans) & Material Symbols
+    ├── package.json
+    ├── vite.config.js                  # Dev server on http://localhost:5173
+    └── src/
+        ├── main.jsx
+        ├── App.jsx                     # Routes & role-protected navigation
+        ├── styles/
+        │   ├── tokens.css              # Design tokens ported from origin/frontend FE/
+        │   ├── global.css              # Base reset, typography & animations
+        │   └── components.css          # Responsive navbar, forms, cards & dashboards
+        ├── services/api.js             # Fetch REST client with Bearer JWT handling
+        ├── context/AuthContext.jsx     # Session state, login, register, logout
+        ├── components/
+        │   ├── Alert.jsx
+        │   ├── Footer.jsx
+        │   ├── Navbar.jsx
+        │   ├── ProtectedRoute.jsx
+        │   └── ServiceCard.jsx
+        └── pages/
+            ├── LandingPage.jsx
+            ├── RoleSelectionPage.jsx
+            ├── AuthPage.jsx
+            ├── CustomerDashboardPage.jsx
+            ├── ProviderDashboardPage.jsx
+            ├── ProfilePage.jsx
+            └── NotFoundPage.jsx
 ```
 
 ---
@@ -120,6 +147,34 @@ npm start
 # Optional: seed the 8 core service categories (idempotent, safe to re-run)
 npm run seed:categories
 ```
+
+---
+
+## Getting Started (Frontend)
+
+### 1. Install dependencies
+
+```bash
+cd frontend
+npm install
+```
+
+### 2. Optional environment override
+
+Copy `frontend/.env.example` to `frontend/.env` if your backend runs on a non-default URL:
+
+```env
+VITE_API_URL=http://localhost:5000/api/v1
+```
+
+### 3. Run the React app
+
+```bash
+npm run dev       # http://localhost:5173
+npm run build     # production build in frontend/dist
+```
+
+Make sure the backend is also running on `http://localhost:5000` so live API calls work.
 
 ---
 
@@ -178,7 +233,7 @@ Authorization: Bearer <your_jwt_token>
 1. **Phase 1:** Project setup, backend MVC foundation, MongoDB Atlas connection, health API ✅
 2. **Phase 2:** Authentication & authorization (customer, provider, admin, JWT, bcryptjs) & profiles ✅
 3. **Phase 3:** Service categories & provider service listings (CRUD, pricing, availability) ✅
-4. **Phase 4:** React.js frontend foundation, design tokens, auth & profile UI
+4. **Phase 4:** React.js frontend foundation, design tokens, auth & profile UI ✅
 5. **Phase 5:** Location-based discovery, interactive Leaflet map, radius/price/rating filters
 6. **Phase 6:** Service requests & status tracking
 7. **Phase 7:** Ratings, reviews & notifications
