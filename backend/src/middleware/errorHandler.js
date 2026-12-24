@@ -30,6 +30,17 @@ function errorHandler(err, req, res, _next) {
     message = fields ? `Duplicate value for field(s): ${fields}` : 'Duplicate resource error';
   }
 
+  // JWT verification & expiry errors
+  if (err.name === 'JsonWebTokenError') {
+    statusCode = 401;
+    message = 'Invalid authentication token.';
+  }
+
+  if (err.name === 'TokenExpiredError') {
+    statusCode = 401;
+    message = 'Authentication token has expired. Please sign in again.';
+  }
+
   if (statusCode >= 500 && nodeEnv !== 'test') {
     console.error('[ERROR]', err);
   }

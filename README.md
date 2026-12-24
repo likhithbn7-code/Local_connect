@@ -6,7 +6,7 @@
 
 ## Project Status
 
-- **Current Phase:** Phase 1 — Project Foundation & Backend Setup (completed)
+- **Current Phase:** Phase 3 — Service Categories & Provider Service Listings (completed)
 - **Active Branch:** `dev` (`main`, `origin/frontend`, and `origin/backend` preserved intact)
 
 > Note: The original static HTML/Tailwind UI prototype from Google Stitch remains untouched on the `origin/frontend` branch inside `FE/` as a design reference.
@@ -18,9 +18,9 @@
 | Layer | Technology |
 | :--- | :--- |
 | **Frontend** *(Phase 4+)* | React.js, JavaScript, HTML5, CSS3, Responsive Design |
-| **Backend** | Node.js (v20+), Express.js, JavaScript, REST APIs |
-| **Database** | MongoDB Atlas, Mongoose |
-| **Auth** *(Phase 2)* | JWT, bcryptjs, Role-Based Authorization |
+| **Backend** | Node.js (v20+), Express.js (v5), JavaScript, REST APIs |
+| **Database** | MongoDB Atlas, Mongoose (v9) |
+| **Auth** | JWT (`jsonwebtoken`), `bcryptjs`, Role-Based Authorization (`customer`, `provider`, `admin`) |
 | **Maps** *(Phase 5)* | Leaflet.js, OpenStreetMap, Browser Geolocation API |
 | **Security & Tooling** | Helmet, CORS, Morgan, dotenv, Git, GitHub, npm, Postman |
 
@@ -38,23 +38,44 @@ Local_connect/
 │   ├── package.json
 │   └── src/
 │       ├── config/
-│       │   ├── env.js              # Environment loading & validation
-│       │   └── db.js               # MongoDB Atlas connection via Mongoose
+│       │   ├── env.js                  # Environment loading & validation
+│       │   └── db.js                   # MongoDB Atlas connection via Mongoose
 │       ├── controllers/
-│       │   └── healthController.js # Health check handler
+│       │   ├── healthController.js     # Health check handler
+│       │   ├── authController.js       # Register, login, me, change-password
+│       │   ├── profileController.js    # User & provider profile handlers
+│       │   ├── categoryController.js   # Service category CRUD (admin write, public read)
+│       │   └── serviceController.js    # Service listing CRUD, search & filtering
 │       ├── middleware/
-│       │   ├── notFound.js         # 404 route handler
-│       │   └── errorHandler.js     # Centralized JSON error handler
-│       ├── models/                 # Mongoose schemas (Phase 2+)
+│       │   ├── auth.js                 # JWT protect & role authorize guards
+│       │   ├── notFound.js             # 404 route handler
+│       │   └── errorHandler.js         # Centralized JSON error handler
+│       ├── models/
+│       │   ├── User.js                 # Account schema (hashed password, role)
+│       │   ├── ProviderProfile.js      # Business profile + 2dsphere GeoJSON location
+│       │   ├── Category.js             # Service categories with URL-safe slug
+│       │   └── Service.js              # Provider service listings, pricing & indexes
 │       ├── routes/
-│       │   ├── healthRoutes.js     # /api/v1/health
-│       │   └── index.js            # Central versioned API router
-│       ├── services/               # Reusable business logic (Phase 2+)
-│       ├── utils/                  # Shared helpers (Phase 2+)
-│       ├── validators/             # Input validators (Phase 2+)
-│       ├── app.js                  # Express app & middleware pipeline
-│       └── server.js               # HTTP server bootstrap & graceful shutdown
-└── frontend/                       # React.js app (Phase 4+)
+│       │   ├── healthRoutes.js         # /api/v1/health
+│       │   ├── authRoutes.js           # /api/v1/auth/*
+│       │   ├── profileRoutes.js        # /api/v1/profiles/*
+│       │   ├── categoryRoutes.js       # /api/v1/categories/*
+│       │   ├── serviceRoutes.js        # /api/v1/services/*
+│       │   └── index.js                # Central versioned API router
+│       ├── scripts/
+│       │   └── seedCategories.js       # Optional idempotent category seeder
+│       ├── services/                   # Reusable business logic (Phase 5+)
+│       ├── utils/
+│       │   ├── ApiError.js             # Custom HTTP status error class
+│       │   └── jwt.js                  # Token signing & verification helpers
+│       ├── validators/
+│       │   ├── authValidator.js        # Auth input validation
+│       │   ├── profileValidator.js     # Profile & GeoJSON validation
+│       │   ├── categoryValidator.js    # Category validation
+│       │   └── serviceValidator.js     # Service listing & query filter validation
+│       ├── app.js                      # Express app & middleware pipeline
+│       └── server.js                   # HTTP server bootstrap & graceful shutdown
+└── frontend/                           # React.js app (Phase 4+)
 ```
 
 ---
@@ -70,13 +91,7 @@ npm install
 
 ### 2. Configure environment variables
 
-Copy `backend/.env.example` to `backend/.env` and fill in your MongoDB Atlas credentials:
-
-```bash
-cp .env.example .env
-```
-
-On Windows PowerShell:
+Copy `backend/.env.example` to `backend/.env` and fill in your real values:
 
 ```powershell
 Copy-Item .env.example .env
@@ -88,6 +103,8 @@ Copy-Item .env.example .env
 | `NODE_ENV` | Runtime mode (`development` / `production`) | `development` |
 | `MONGO_URI` | MongoDB Atlas connection string | `mongodb+srv://<user>:<pass>@<cluster>.mongodb.net/local_connect?retryWrites=true&w=majority` |
 | `CLIENT_URL` | Allowed frontend origin(s) for CORS (comma-separated) | `http://localhost:5173` |
+| `JWT_SECRET` | Random secret string (32+ chars) for signing JWTs | Generate with `node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"` |
+| `JWT_EXPIRES_IN` | JWT lifetime | `7d` |
 
 > **Security:** Never commit `.env` files, passwords, API keys, or database credentials to GitHub.
 
@@ -99,24 +116,68 @@ npm run dev
 
 # Production mode
 npm start
+
+# Optional: seed the 8 core service categories (idempotent, safe to re-run)
+npm run seed:categories
 ```
 
 ---
 
-## API Endpoints (Phase 1)
+## API Endpoints
 
-| Method | Endpoint | Description | Auth |
+For protected endpoints, send:
+```http
+Authorization: Bearer <your_jwt_token>
+```
+
+### System (Phase 1)
+| Method | Endpoint | Description | Access |
 | :--- | :--- | :--- | :--- |
 | `GET` | `/` | API welcome message | Public |
 | `GET` | `/api/v1/health` | Server health, uptime, and database status | Public |
+
+### Authentication (Phase 2)
+| Method | Endpoint | Description | Access |
+| :--- | :--- | :--- | :--- |
+| `POST` | `/api/v1/auth/register` | Register as `customer` or `provider` (admin signup blocked) | Public |
+| `POST` | `/api/v1/auth/login` | Sign in with email & password, receive JWT | Public |
+| `GET` | `/api/v1/auth/me` | Get currently authenticated user (+ provider profile if provider) | Authenticated |
+| `PATCH` | `/api/v1/auth/change-password` | Change password and receive a fresh JWT | Authenticated |
+
+### Profiles (Phase 2)
+| Method | Endpoint | Description | Access |
+| :--- | :--- | :--- | :--- |
+| `GET` | `/api/v1/profiles/me` | Get logged-in user's profile | Authenticated |
+| `PATCH` | `/api/v1/profiles/me` | Update `fullName`, `phone`, or `avatarUrl` | Authenticated |
+| `PATCH` | `/api/v1/profiles/provider` | Update business details, service area, GeoJSON location & availability | `provider` role only |
+| `GET` | `/api/v1/profiles/provider/:userId` | View public provider profile (private fields omitted) | Public |
+
+### Service Categories (Phase 3)
+| Method | Endpoint | Description | Access |
+| :--- | :--- | :--- | :--- |
+| `GET` | `/api/v1/categories` | List all active service categories | Public |
+| `GET` | `/api/v1/categories/:idOrSlug` | Get a single active category by ID or slug | Public |
+| `POST` | `/api/v1/categories` | Create a new category | `admin` only |
+| `PATCH` | `/api/v1/categories/:id` | Update category name, description, icon, or status | `admin` only |
+| `DELETE` | `/api/v1/categories/:id` | Soft-deactivate a category (`isActive: false`) | `admin` only |
+
+### Service Listings (Phase 3)
+| Method | Endpoint | Description | Access |
+| :--- | :--- | :--- | :--- |
+| `GET` | `/api/v1/services` | Browse, search, filter (`category`, `minPrice`, `maxPrice`, `priceUnit`, `sort`, `page`, `limit`) | Public |
+| `GET` | `/api/v1/services/mine` | List all of the logged-in provider's own services (including paused) | `provider` only |
+| `GET` | `/api/v1/services/:id` | Get service details + public provider profile summary | Public |
+| `POST` | `/api/v1/services` | Create a new service listing under an active category | `provider` only |
+| `PATCH` | `/api/v1/services/:id` | Update own service listing (price, description, availability, etc.) | Owner (`provider`) |
+| `DELETE` | `/api/v1/services/:id` | Delete a service listing | Owner (`provider`) or `admin` |
 
 ---
 
 ## Development Roadmap
 
 1. **Phase 1:** Project setup, backend MVC foundation, MongoDB Atlas connection, health API ✅
-2. **Phase 2:** Authentication & authorization (customer, provider, admin, JWT, bcryptjs) & profiles
-3. **Phase 3:** Service categories & provider service listings (CRUD, pricing, availability)
+2. **Phase 2:** Authentication & authorization (customer, provider, admin, JWT, bcryptjs) & profiles ✅
+3. **Phase 3:** Service categories & provider service listings (CRUD, pricing, availability) ✅
 4. **Phase 4:** React.js frontend foundation, design tokens, auth & profile UI
 5. **Phase 5:** Location-based discovery, interactive Leaflet map, radius/price/rating filters
 6. **Phase 6:** Service requests & status tracking
