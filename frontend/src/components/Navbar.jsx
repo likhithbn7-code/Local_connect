@@ -1,11 +1,25 @@
-import { useState } from 'react';
-import { Link, NavLink, useNavigate } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import { notificationApi } from '../services/api';
 
 export default function Navbar() {
   const { isAuthenticated, user, logout } = useAuth();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [unreadCount, setUnreadCount] = useState(0);
   const navigate = useNavigate();
+  const location = useLocation();
+
+  useEffect(() => {
+    if (!isAuthenticated) {
+      setUnreadCount(0);
+      return;
+    }
+    notificationApi
+      .list(true)
+      .then((res) => setUnreadCount(res.data.unreadCount || 0))
+      .catch(() => {});
+  }, [isAuthenticated, location.pathname]);
 
   function closeMenu() {
     setMenuOpen(false);
@@ -50,6 +64,12 @@ export default function Navbar() {
             {isAuthenticated && (user?.role === 'customer' || user?.role === 'provider') && (
               <NavLink to="/requests" className="nav-link" onClick={closeMenu}>
                 Requests
+              </NavLink>
+            )}
+            {isAuthenticated && (
+              <NavLink to="/notifications" className="nav-link" onClick={closeMenu}>
+                Alerts
+                {unreadCount > 0 && <span className="notif-dot">{unreadCount}</span>}
               </NavLink>
             )}
             {isAuthenticated && (

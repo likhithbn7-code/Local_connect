@@ -850,3 +850,58 @@
   background: var(--forest-deep);
   border: 2px solid #ffffff;
 }
+
+/* ---- Phase 7: Reviews & Notifications ---- */
+.star-picker {
+  display: flex;
+  gap: 8px;
+}
+
+.star-btn {
+  background: var(--surface-low);
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--radius-md);
+  width: 44px;
+  height: 44px;
+  font-size: 22px;
+  cursor: pointer;
+  color: var(--outline);
+  transition: all var(--duration-fast);
+}
+
+.star-btn.active {
+  background: var(--amber-soft);
+  border-color: var(--amber-warm);
+  color: var(--amber-warm);
+}
+
+.notif-card {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--outline-variant);
+  background: var(--surface-lowest);
+}
+
+.notif-card.unread {
+  border-left: 4px solid var(--amber-warm);
+  background: #fffcf7;
+}
+
+.notif-dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: var(--radius-full);
+  background: var(--amber-warm);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  margin-left: 4px;
+}

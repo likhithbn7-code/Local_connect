@@ -113,3 +113,17 @@ export const requestApi = {
   getById: (id) => apiRequest(`/requests/${id}`),
   updateStatus: (id, data) => apiRequest(`/requests/${id}/status`, { method: 'PATCH', body: data }),
 };
+
+export const reviewApi = {
+  create: (data) => apiRequest('/reviews', { method: 'POST', body: data }),
+  listByProvider: (providerId) => apiRequest(`/reviews/provider/${providerId}`),
+  listMine: () => apiRequest('/reviews/mine'),
+  remove: (id) => apiRequest(`/reviews/${id}`, { method: 'DELETE' }),
+};
+
+export const notificationApi = {
+  list: (unreadOnly = false) =>
+    apiRequest(`/notifications${unreadOnly ? '?unreadOnly=true' : ''}`),
+  markRead: (id) => apiRequest(`/notifications/${id}/read`, { method: 'PATCH' }),
+  markAllRead: () => apiRequest('/notifications/read-all', { method: 'PATCH' }),
+};

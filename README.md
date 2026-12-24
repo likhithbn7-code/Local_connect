@@ -6,7 +6,7 @@
 
 ## Project Status
 
-- **Current Phase:** Phase 6 — Service Request Management & Status Tracking (completed)
+- **Current Phase:** Phase 7 — Ratings, Reviews & Notifications (completed)
 - **Active Branch:** `dev` (`main`, `origin/frontend`, and `origin/backend` preserved intact)
 
 > Note: The original static HTML/Tailwind UI prototype from Google Stitch remains untouched on the `origin/frontend` branch inside `FE/` as a design reference.
@@ -239,6 +239,17 @@ Authorization: Bearer <your_jwt_token>
 | `GET` | `/api/v1/requests/:id` | Get request details + status history timeline | Participant / `admin` |
 | `PATCH` | `/api/v1/requests/:id/status` | Advance status along role-based state machine (`pending → accepted → in_progress → completed`) | Participant |
 
+### Ratings, Reviews & Notifications (Phase 7)
+| Method | Endpoint | Description | Access |
+| :--- | :--- | :--- | :--- |
+| `POST` | `/api/v1/reviews` | Submit a verified 1–5 star review for a completed request (recalculates provider rating) | `customer` only |
+| `GET` | `/api/v1/reviews/provider/:providerId` | List reviews and rating summary for a provider | Public |
+| `GET` | `/api/v1/reviews/mine` | List reviews submitted by the logged-in customer | `customer` only |
+| `DELETE` | `/api/v1/reviews/:id` | Delete a review and recalculate provider rating | Author / `admin` |
+| `GET` | `/api/v1/notifications` | List notifications + unread count (`?unreadOnly=true`) | Authenticated |
+| `PATCH` | `/api/v1/notifications/read-all` | Mark all notifications as read | Authenticated |
+| `PATCH` | `/api/v1/notifications/:id/read` | Mark one notification as read | Owner |
+
 ---
 
 ## Development Roadmap
@@ -249,7 +260,7 @@ Authorization: Bearer <your_jwt_token>
 4. **Phase 4:** React.js frontend foundation, design tokens, auth & profile UI ✅
 5. **Phase 5:** Location-based discovery, interactive Leaflet map, radius/price/rating filters ✅
 6. **Phase 6:** Service requests & status tracking ✅
-7. **Phase 7:** Ratings, reviews & notifications
+7. **Phase 7:** Ratings, reviews & notifications ✅
 8. **Phase 8:** Payment integration (test/sandbox mode)
 9. **Phase 9:** Admin dashboard
 10. **Phase 10:** Security hardening, testing & deployment prep

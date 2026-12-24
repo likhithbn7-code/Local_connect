@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { requestApi } from '../services/api';
+import { requestApi, reviewApi } from '../services/api';
 import { useAuth } from '../context/AuthContext';
 import Alert from '../components/Alert';
+import ReviewModal from '../components/ReviewModal';
 
 const STATUS_BADGE = {
   pending: 'badge-amber',
@@ -36,6 +37,8 @@ export default function RequestsPage() {
   const [loading, setLoading] = useState(true);
   const [busyId, setBusyId] = useState('');
   const [expandedId, setExpandedId] = useState('');
+  const [reviewedIds, setReviewedIds] = useState(new Set());
+  const [reviewTarget, setReviewTarget] = useState(null);
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
 
@@ -43,14 +46,19 @@ export default function RequestsPage() {
     setLoading(true);
     setError('');
     try {
-      const res = await requestApi.listMine(statusFilter);
+      const reqPromise = requestApi.listMine(statusFilter);
+      const revPromise = !isProvider ? reviewApi.listMine().catch(() => null) : Promise.resolve(null);
+      const [res, revRes] = await Promise.all([reqPromise, revPromise]);
       setRequests(res.data.requests || []);
+      if (revRes?.data?.reviews) {
+        setReviewedIds(new Set(revRes.data.reviews.map((rev) => String(rev.request))));
+      }
     } catch (err) {
       setError(err.message);
     } finally {
       setLoading(false);
     }
-  }, [statusFilter]);
+  }, [statusFilter, isProvider]);
 
   useEffect(() => {
     loadRequests();
@@ -258,6 +266,20 @@ export default function RequestsPage() {
                             Cancel Request
                           </button>
                         )}
+
+                      {!isProvider && reqItem.status === 'completed' && (
+                        reviewedIds.has(String(reqItem._id)) ? (
+                          <span className="badge badge-success">Reviewed ✓</span>
+                        ) : (
+                          <button
+                            type="button"
+                            className="btn btn-secondary btn-sm"
+                            onClick={() => setReviewTarget(reqItem)}
+                          >
+                            Leave Review
+                          </button>
+                        )
+                      )}
                     </div>
                   </div>
 
@@ -283,6 +305,18 @@ export default function RequestsPage() {
           </div>
         )}
       </div>
+
+      {reviewTarget && (
+        <ReviewModal
+          requestItem={reviewTarget}
+          onClose={() => setReviewTarget(null)}
+          onCreated={(_review, requestId) => {
+            setReviewedIds((prev) => new Set([...prev, String(requestId)]));
+            setReviewTarget(null);
+            setSuccess('Thank you! Your review has been published.');
+          }}
+        />
+      )}
     </section>
   );
 }

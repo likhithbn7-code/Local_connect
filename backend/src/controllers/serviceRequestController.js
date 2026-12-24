@@ -3,6 +3,7 @@ const ServiceRequest = require('../models/ServiceRequest');
 const Service = require('../models/Service');
 const User = require('../models/User');
 const ApiError = require('../utils/ApiError');
+const { createNotification } = require('../services/notificationService');
 const {
   validateCreateRequest,
   validateStatusUpdate,
@@ -87,6 +88,15 @@ async function createRequest(req, res) {
   });
 
   await requestDoc.populate(POPULATE_FIELDS);
+
+  await createNotification({
+    recipient: service.provider,
+    type: 'request_created',
+    title: 'New service request received',
+    message: `${req.user.fullName} requested "${service.title}".`,
+    relatedId: requestDoc._id,
+    link: '/requests',
+  });
 
   res.status(201).json({
     success: true,
@@ -212,6 +222,16 @@ async function updateRequestStatus(req, res) {
 
   await requestDoc.save();
   await requestDoc.populate(POPULATE_FIELDS);
+
+  const recipientId = isProvider ? requestDoc.customer._id : requestDoc.provider._id;
+  await createNotification({
+    recipient: recipientId,
+    type: 'request_status',
+    title: `Request ${nextStatus.replace('_', ' ')}`,
+    message: `"${requestDoc.serviceSnapshot.title}" was marked ${nextStatus.replace('_', ' ')} by ${req.user.fullName}.`,
+    relatedId: requestDoc._id,
+    link: '/requests',
+  });
 
   res.status(200).json({
     success: true,
