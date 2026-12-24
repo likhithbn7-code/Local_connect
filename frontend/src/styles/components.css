@@ -802,3 +802,51 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* ---- Phase 6: Booking Modal & Request Status Timeline ---- */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(1, 38, 31, 0.52);
+  display: grid;
+  place-items: center;
+  padding: var(--space-4);
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 520px;
+  max-height: 92vh;
+  overflow-y: auto;
+  background: var(--surface-lowest);
+  border-radius: var(--radius-xl);
+  padding: var(--space-6);
+  box-shadow: var(--shadow-lg);
+}
+
+.status-timeline {
+  border-left: 2px solid var(--outline-variant);
+  padding-left: var(--space-4);
+  margin-left: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.timeline-item {
+  position: relative;
+  font-size: 13px;
+}
+
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: calc(-1 * var(--space-4) - 6px);
+  top: 5px;
+  width: 10px;
+  height: 10px;
+  border-radius: 9999px;
+  background: var(--forest-deep);
+  border: 2px solid #ffffff;
+}

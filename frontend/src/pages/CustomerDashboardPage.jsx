@@ -5,6 +5,7 @@ import { useAuth } from '../context/AuthContext';
 import Alert from '../components/Alert';
 import ServiceCard from '../components/ServiceCard';
 import ProviderMap from '../components/ProviderMap';
+import RequestModal from '../components/RequestModal';
 
 export default function CustomerDashboardPage() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -34,6 +35,8 @@ export default function CustomerDashboardPage() {
   // Location filter state (null = show all providers regardless of location)
   const [userCenter, setUserCenter] = useState(null);
   const [selectedProviderId, setSelectedProviderId] = useState('');
+  const [bookingTarget, setBookingTarget] = useState(null);
+  const [requestNotice, setRequestNotice] = useState('');
 
   useEffect(() => {
     categoryApi
@@ -378,6 +381,7 @@ export default function CustomerDashboardPage() {
         </form>
 
         <Alert type="error" message={error} onDismiss={() => setError('')} />
+        <Alert type="success" message={requestNotice} onDismiss={() => setRequestNotice('')} />
 
         {viewTab === 'providers' ? (
           <>
@@ -515,9 +519,24 @@ export default function CustomerDashboardPage() {
                               No map pin set yet
                             </span>
                           )}
-                          <span className="muted" style={{ fontSize: 12 }}>
-                            Booking requests arrive in Phase 6
-                          </span>
+                          {provider.services?.length > 0 && isAuthenticated && user?.role === 'customer' ? (
+                            <button
+                              type="button"
+                              className="btn btn-primary btn-sm"
+                              onClick={() =>
+                                setBookingTarget({
+                                  service: provider.services[0],
+                                  providerName: provider.businessName || provider.fullName,
+                                })
+                              }
+                            >
+                              Request Service
+                            </button>
+                          ) : provider.services?.length > 0 && !isAuthenticated ? (
+                            <Link to="/auth?role=customer" className="btn btn-primary btn-sm">
+                              Sign in to Request
+                            </Link>
+                          ) : null}
                         </div>
                       </article>
                     );
@@ -565,15 +584,42 @@ export default function CustomerDashboardPage() {
                 key={service._id}
                 service={service}
                 actions={
-                  <span className="muted" style={{ fontSize: 12 }}>
-                    Booking requests arrive in Phase 6.
-                  </span>
+                  isAuthenticated && user?.role === 'customer' ? (
+                    <button
+                      type="button"
+                      className="btn btn-primary btn-sm"
+                      onClick={() =>
+                        setBookingTarget({
+                          service,
+                          providerName: service.provider?.fullName,
+                        })
+                      }
+                    >
+                      Request Service
+                    </button>
+                  ) : !isAuthenticated ? (
+                    <Link to="/auth?role=customer" className="btn btn-primary btn-sm">
+                      Sign in to Request
+                    </Link>
+                  ) : null
                 }
               />
             ))}
           </div>
         )}
       </div>
+
+      {bookingTarget && (
+        <RequestModal
+          service={bookingTarget.service}
+          providerName={bookingTarget.providerName}
+          onClose={() => setBookingTarget(null)}
+          onCreated={() => {
+            setBookingTarget(null);
+            setRequestNotice('Service request sent! Track its status on your Requests page.');
+          }}
+        />
+      )}
     </section>
   );
 }

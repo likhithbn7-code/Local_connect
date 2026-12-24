@@ -105,3 +105,11 @@ export const providerApi = {
     return apiRequest(`/providers/nearby${qs ? `?${qs}` : ''}`);
   },
 };
+
+export const requestApi = {
+  create: (data) => apiRequest('/requests', { method: 'POST', body: data }),
+  listMine: (status = '') =>
+    apiRequest(`/requests/mine${status ? `?status=${encodeURIComponent(status)}` : ''}`),
+  getById: (id) => apiRequest(`/requests/${id}`),
+  updateStatus: (id, data) => apiRequest(`/requests/${id}/status`, { method: 'PATCH', body: data }),
+};

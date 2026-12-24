@@ -6,7 +6,7 @@
 
 ## Project Status
 
-- **Current Phase:** Phase 5 — Location-Based Discovery, Interactive Leaflet Map & Filters (completed)
+- **Current Phase:** Phase 6 — Service Request Management & Status Tracking (completed)
 - **Active Branch:** `dev` (`main`, `origin/frontend`, and `origin/backend` preserved intact)
 
 > Note: The original static HTML/Tailwind UI prototype from Google Stitch remains untouched on the `origin/frontend` branch inside `FE/` as a design reference.
@@ -231,6 +231,14 @@ Authorization: Bearer <your_jwt_token>
 | :--- | :--- | :--- | :--- |
 | `GET` | `/api/v1/providers/nearby` | Geospatial `$geoNear` search with `lat`, `lng`, `radiusKm`, `category`, `search`, `minPrice`, `maxPrice`, `minRating`, `availableOnly`, `sort`, `page`, `limit` | Public |
 
+### Service Requests & Status Tracking (Phase 6)
+| Method | Endpoint | Description | Access |
+| :--- | :--- | :--- | :--- |
+| `POST` | `/api/v1/requests` | Submit a service booking request (captures title/price snapshot) | `customer` only |
+| `GET` | `/api/v1/requests/mine` | List customer's placed requests or provider's incoming requests (`?status=`) | `customer` / `provider` |
+| `GET` | `/api/v1/requests/:id` | Get request details + status history timeline | Participant / `admin` |
+| `PATCH` | `/api/v1/requests/:id/status` | Advance status along role-based state machine (`pending → accepted → in_progress → completed`) | Participant |
+
 ---
 
 ## Development Roadmap
@@ -240,7 +248,7 @@ Authorization: Bearer <your_jwt_token>
 3. **Phase 3:** Service categories & provider service listings (CRUD, pricing, availability) ✅
 4. **Phase 4:** React.js frontend foundation, design tokens, auth & profile UI ✅
 5. **Phase 5:** Location-based discovery, interactive Leaflet map, radius/price/rating filters ✅
-6. **Phase 6:** Service requests & status tracking
+6. **Phase 6:** Service requests & status tracking ✅
 7. **Phase 7:** Ratings, reviews & notifications
 8. **Phase 8:** Payment integration (test/sandbox mode)
 9. **Phase 9:** Admin dashboard
