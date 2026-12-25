@@ -1,0 +1,153 @@
+{
+  "info": {
+    "name": "Local Connect REST API",
+    "description": "Complete Postman v2.1 collection covering all Local Connect modules (Health, Auth, Profiles, Categories, Services, Geospatial Providers, Requests, Reviews, Notifications, Razorpay Payments, and Admin).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000/api/v1" },
+    { "key": "token", "value": "" }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+  },
+  "item": [
+    {
+      "name": "Health",
+      "item": [
+        {
+          "name": "GET Health Check",
+          "request": { "method": "GET", "url": "{{baseUrl}}/health" }
+        }
+      ]
+    },
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register Customer",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"Example Customer\",\n  \"email\": \"customer@example.com\",\n  \"password\": \"Password123!\",\n  \"phone\": \"+91 9876543210\",\n  \"role\": \"customer\"\n}"
+            },
+            "url": "{{baseUrl}}/auth/register"
+          }
+        },
+        {
+          "name": "Login (saves token automatically)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json && json.data && json.data.token) {",
+                  "  pm.collectionVariables.set('token', json.data.token);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"customer@example.com\",\n  \"password\": \"Password123!\"\n}"
+            },
+            "url": "{{baseUrl}}/auth/login"
+          }
+        },
+        {
+          "name": "Get Current User",
+          "request": { "method": "GET", "url": "{{baseUrl}}/auth/me" }
+        }
+      ]
+    },
+    {
+      "name": "Profiles",
+      "item": [
+        { "name": "Get My Profile", "request": { "method": "GET", "url": "{{baseUrl}}/profiles/me" } },
+        {
+          "name": "Update Provider Profile + GeoJSON Location",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"businessName\": \"My Local Service\",\n  \"serviceArea\": \"Indiranagar, Bengaluru\",\n  \"location\": { \"type\": \"Point\", \"coordinates\": [77.6412, 12.9719] },\n  \"availability\": { \"isAvailable\": true }\n}"
+            },
+            "url": "{{baseUrl}}/profiles/provider"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Categories & Services",
+      "item": [
+        { "name": "List Categories", "request": { "method": "GET", "url": "{{baseUrl}}/categories" } },
+        { "name": "Browse Services", "request": { "method": "GET", "url": "{{baseUrl}}/services?sort=newest&limit=12" } },
+        { "name": "My Provider Services", "request": { "method": "GET", "url": "{{baseUrl}}/services/mine" } }
+      ]
+    },
+    {
+      "name": "Discovery (Geospatial)",
+      "item": [
+        {
+          "name": "Find Nearby Providers",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/providers/nearby?lat=12.9719&lng=77.6412&radiusKm=10&sort=distance"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Requests",
+      "item": [
+        { "name": "List My Requests", "request": { "method": "GET", "url": "{{baseUrl}}/requests/mine" } },
+        {
+          "name": "Create Request",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"service\": \"<service_object_id>\",\n  \"scheduledFor\": \"2027-01-15T10:00:00.000Z\",\n  \"address\": \"12th Main, Indiranagar, Bengaluru\",\n  \"notes\": \"Please bring spare wiring.\"\n}"
+            },
+            "url": "{{baseUrl}}/requests"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reviews & Notifications",
+      "item": [
+        { "name": "My Reviews", "request": { "method": "GET", "url": "{{baseUrl}}/reviews/mine" } },
+        { "name": "My Notifications", "request": { "method": "GET", "url": "{{baseUrl}}/notifications" } },
+        { "name": "Mark All Notifications Read", "request": { "method": "PATCH", "url": "{{baseUrl}}/notifications/read-all" } }
+      ]
+    },
+    {
+      "name": "Payments (Razorpay)",
+      "item": [
+        { "name": "Payment Config", "request": { "method": "GET", "url": "{{baseUrl}}/payments/config" } },
+        { "name": "My Payments", "request": { "method": "GET", "url": "{{baseUrl}}/payments/mine" } }
+      ]
+    },
+    {
+      "name": "Admin",
+      "item": [
+        { "name": "Admin Stats", "request": { "method": "GET", "url": "{{baseUrl}}/admin/stats" } },
+        { "name": "Admin Users", "request": { "method": "GET", "url": "{{baseUrl}}/admin/users" } },
+        { "name": "Admin Categories", "request": { "method": "GET", "url": "{{baseUrl}}/admin/categories" } },
+        { "name": "Admin Requests", "request": { "method": "GET", "url": "{{baseUrl}}/admin/requests" } }
+      ]
+    }
+  ]
+}

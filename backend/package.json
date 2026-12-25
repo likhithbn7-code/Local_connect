@@ -1,0 +1,35 @@
+{
+  "name": "local-connect-backend",
+  "version": "1.0.0",
+  "description": "REST API backend for Local Connect hyperlocal services marketplace",
+  "type": "commonjs",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch-path=src src/server.js",
+    "seed:categories": "node src/scripts/seedCategories.js",
+    "create:admin": "node src/scripts/createAdmin.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "keywords": [
+    "local-connect",
+    "express",
+    "mongodb",
+    "mongoose",
+    "rest-api"
+  ],
+  "license": "ISC",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "helmet": "^9.0.0",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.13.6",
+    "morgan": "^1.12.1",
+    "razorpay": "^2.9.9"
+  }
+}
